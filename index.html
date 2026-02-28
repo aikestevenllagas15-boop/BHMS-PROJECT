@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -27,8 +27,57 @@
   --glow-red: 0 0 20px rgba(255,76,106,0.3);
   --radius:10px; --radius-lg:14px; --radius-sm:6px;
 }
+/* ── LIGHT MODE ── */
+[data-theme="light"] {
+  --navy:#F0F4F8; --navy-mid:#FFFFFF; --navy-light:#E8EEF4;
+  --teal:#008C5E; --teal2:#006E4A; --teal-dim:#C6F0E0;
+  --teal-light:rgba(0,140,94,0.10); --teal-pale:rgba(0,140,94,0.07);
+  --white:#FFFFFF; --bg:#EEF2F7; --bg2:#E5EBF3; --bg3:#DAE2ED;
+  --border:rgba(0,0,0,0.09); --border2:rgba(0,0,0,0.15);
+  --slate:#536178; --slate-light:#7A8EA8; --dark:#1A2535;
+  --amber:#A06800; --amber-light:rgba(160,104,0,0.12); --amber-dim:#FFF3D1;
+  --red:#C0002E; --red-light:rgba(192,0,46,0.10); --red-dim:#FFD6E0;
+  --green:#008C5E; --green-light:rgba(0,140,94,0.10); --green-dim:#C6F0E0;
+  --blue:#1558B0; --blue-light:rgba(21,88,176,0.10); --blue-dim:#D6E8FF;
+  --purple:#6B28C8; --purple-light:rgba(107,40,200,0.10); --purple-dim:#EEE0FF;
+  --glow-teal: 0 0 16px rgba(0,140,94,0.18), 0 0 40px rgba(0,140,94,0.07);
+  --glow-red: 0 0 16px rgba(192,0,46,0.18);
+}
+[data-theme="light"] .auth-canvas { filter: invert(1) hue-rotate(170deg) brightness(1.4); }
+[data-theme="light"] .page-body::before { background: radial-gradient(ellipse 700px 500px at 80% 10%,rgba(0,140,94,0.04) 0%,transparent 70%),radial-gradient(ellipse 500px 400px at 10% 90%,rgba(21,88,176,0.03) 0%,transparent 70%); }
+[data-theme="light"] .form-select option { background: #fff; color: #1A2535; }
+[data-theme="light"] .toast-success { background: rgba(198,240,224,0.98); }
+[data-theme="light"] .toast-error   { background: rgba(255,214,224,0.98); }
+[data-theme="light"] .toast-warning { background: rgba(255,243,209,0.98); }
+[data-theme="light"] .stat-card     { background: var(--navy-mid); }
+[data-theme="light"] .modal         { background: var(--navy-mid); }
+[data-theme="light"] .modal-overlay { background: rgba(0,0,0,.35); }
+[data-theme="light"] .notif-panel   { background: var(--navy-mid); border-color: var(--border2); box-shadow: 0 12px 40px rgba(0,0,0,.12), 0 0 0 1px var(--border2); }
+[data-theme="light"] .topbar        { box-shadow: 0 1px 0 var(--border); }
+[data-theme="light"] .toggle.off    { background: var(--navy-light); }
+[data-theme="light"] .bar           { background: rgba(0,140,94,0.2); }
+[data-theme="light"] thead th       { background: var(--bg); }
+[data-theme="light"] tbody tr:hover td { background: var(--navy-light); }
+[data-theme="light"] .sidebar::after { background: linear-gradient(to top,rgba(0,140,94,0.04),transparent); }
+[data-theme="light"] .filter-tab.active { background: var(--teal-light); color: var(--teal); border-color: rgba(0,140,94,0.35); }
+[data-theme="light"] .role-tab      { background: var(--navy-light); }
+[data-theme="light"] .role-tab.active { background: var(--teal-light); color: var(--teal); border-color: rgba(0,140,94,0.4); }
+[data-theme="light"] .settings-nav-item:hover { background: var(--navy-light); }
+[data-theme="light"] .notif-tab.active { color: var(--teal); border-bottom-color: var(--teal); }
+[data-theme="light"] .topbar-back:hover { background: var(--teal-dim); color: var(--teal); }
+[data-theme="light"] .notif-item-title, [data-theme="light"] .notif-panel-title { color: var(--dark); }
+[data-theme="light"] .card          { background: var(--navy-mid); }
+/* Nuclear fix: catch any remaining inline color:#fff in JS-generated HTML elements */
+[data-theme="light"] [style*="color:#fff"]          { color: var(--dark) !important; }
+[data-theme="light"] [style*="color: #fff"]         { color: var(--dark) !important; }
+[data-theme="light"] [style*="color:rgba(255,255,255"] { color: var(--slate) !important; }
+/* Exception: keep white text on colored button/badge backgrounds */
+[data-theme="light"] button[style*="background:var(--purple)"][style*="color:#fff"] { color: #fff !important; }
+[data-theme="light"] .nav-badge     { color: #fff !important; }
+[data-theme="light"] .notif-count   { color: #fff !important; }
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;font-family:var(--font-body);background:var(--bg);color:var(--dark);font-size:14px;-webkit-font-smoothing:antialiased}
+html,body{height:100%;font-family:var(--font-body);background:var(--bg);color:var(--dark);font-size:14px;-webkit-font-smoothing:antialiased;transition:background .25s,color .25s}
 #app{height:100vh;display:flex;flex-direction:column}
 button{font-family:var(--font-body);cursor:pointer;border:none;outline:none}
 input,select,textarea{font-family:var(--font-body);outline:none}
@@ -40,14 +89,14 @@ a{text-decoration:none;color:inherit}
 
 /* ── LAYOUT ── */
 .app-shell{display:flex;height:100vh;overflow:hidden}
-.sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--navy-mid);display:flex;flex-direction:column;height:100%;overflow-y:auto;border-right:1px solid var(--border);position:relative}
+.sidebar{width:var(--sidebar-w);flex-shrink:0;background:var(--navy-mid);display:flex;flex-direction:column;height:100%;overflow-y:auto;border-right:1px solid var(--border);position:relative;transition:background .25s,border-color .25s}
 .sidebar-logo{padding:22px 20px 18px;border-bottom:1px solid var(--border)}
-.logo-mark{font-family:var(--font-head);font-size:22px;font-weight:800;color:#fff;letter-spacing:-1px}
+.logo-mark{font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--dark);letter-spacing:-1px}
 .logo-mark span{color:var(--teal);text-shadow:var(--glow-teal)}
 .logo-tag{font-size:9px;color:var(--slate);letter-spacing:3px;text-transform:uppercase;margin-top:3px;font-family:var(--font-mono)}
-.nav-group-label{font-family:var(--font-mono);font-size:9px;font-weight:600;color:rgba(255,255,255,0.18);letter-spacing:2px;text-transform:uppercase;padding:18px 20px 6px}
+.nav-group-label{font-family:var(--font-mono);font-size:9px;font-weight:600;color:var(--slate-light);letter-spacing:2px;text-transform:uppercase;padding:18px 20px 6px}
 .nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;font-size:13px;font-weight:500;color:var(--slate);cursor:pointer;border-left:2px solid transparent;transition:all .18s;position:relative}
-.nav-item:hover{color:rgba(255,255,255,0.85);background:rgba(255,255,255,0.04)}
+.nav-item:hover{color:var(--dark);background:var(--teal-pale)}
 .nav-item.active{color:var(--teal);background:var(--teal-pale);border-left-color:var(--teal)}
 .nav-item.active::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:4px;height:20px;background:transparent}
 .nav-icon{font-size:15px;width:20px;text-align:center;flex-shrink:0;opacity:.8}
@@ -56,13 +105,13 @@ a{text-decoration:none;color:inherit}
 .sidebar-footer{margin-top:auto;padding:14px 16px;border-top:1px solid var(--border)}
 .user-chip{display:flex;align-items:center;gap:10px}
 .user-av{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--teal),var(--blue));display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;font-weight:600;color:var(--bg);flex-shrink:0;border:1px solid rgba(0,229,160,0.3)}
-.user-name{font-size:12px;font-weight:600;color:#fff;font-family:var(--font-head)}
+.user-name{font-size:12px;font-weight:600;color:var(--dark);font-family:var(--font-head)}
 .user-role{font-size:10px;color:var(--slate);font-family:var(--font-mono);letter-spacing:.5px}
 .main-content{flex:1;display:flex;flex-direction:column;height:100%;overflow:hidden}
-.topbar{height:var(--topbar-h);flex-shrink:0;background:var(--navy-mid);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;gap:12px}
-.topbar-title{font-family:var(--font-head);font-weight:700;font-size:17px;color:#fff;letter-spacing:-.3px}
+.topbar{height:var(--topbar-h);flex-shrink:0;background:var(--navy-mid);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;gap:12px;transition:background .25s,border-color .25s}
+.topbar-title{font-family:var(--font-head);font-weight:700;font-size:17px;color:var(--dark);letter-spacing:-.3px}
 .topbar-back{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;color:var(--slate);background:var(--navy-light);border:1px solid var(--border);cursor:pointer;transition:all .18s;font-family:var(--font-body);flex-shrink:0}
-.topbar-back:hover{background:var(--teal-dim);color:var(--teal);border-color:rgba(0,229,160,0.3);transform:translateX(-2px)}
+.topbar-back:hover{background:var(--teal-light);color:var(--teal);border-color:rgba(0,229,160,0.3);transform:translateX(-2px)}
 .topbar-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
 .page-body{flex:1;padding:22px 24px;overflow-y:auto;background:var(--bg);position:relative}
 .page-body::before{content:'';position:fixed;top:var(--topbar-h);left:var(--sidebar-w);right:0;bottom:0;background:radial-gradient(ellipse 700px 500px at 80% 10%,rgba(0,229,160,0.03) 0%,transparent 70%),radial-gradient(ellipse 500px 400px at 10% 90%,rgba(88,166,255,0.03) 0%,transparent 70%);pointer-events:none;z-index:0}
@@ -92,10 +141,10 @@ a{text-decoration:none;color:inherit}
 .badge-slate{background:var(--navy-light);color:var(--slate);border:1px solid var(--border)}
 
 /* ── CARDS ── */
-.card{background:var(--navy-mid);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden}
+.card{background:var(--navy-mid);border-radius:var(--radius-lg);border:1px solid var(--border);overflow:hidden;transition:background .25s,border-color .25s}
 .card:hover{border-color:var(--border2)}
 .card-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;background:transparent}
-.card-title{font-family:var(--font-head);font-size:13px;font-weight:700;color:#fff;letter-spacing:-.2px}
+.card-title{font-family:var(--font-head);font-size:13px;font-weight:700;color:var(--dark);letter-spacing:-.2px}
 .card-body{padding:16px 18px}
 .stat-card{background:var(--navy-mid);border-radius:var(--radius-lg);border:1px solid var(--border);padding:18px;position:relative;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
 .stat-card::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;border-radius:2px 0 0 2px}
@@ -115,7 +164,7 @@ a{text-decoration:none;color:inherit}
 .si-purple{background:var(--purple-light);border-color:rgba(210,168,255,0.2)!important}
 .si-blue{background:var(--blue-light);border-color:rgba(88,166,255,0.2)!important}
 .stat-label{font-family:var(--font-mono);font-size:9px;font-weight:600;color:var(--slate);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
-.stat-value{font-family:var(--font-head);font-size:26px;font-weight:800;color:#fff;line-height:1;letter-spacing:-1px}
+.stat-value{font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--dark);line-height:1;letter-spacing:-1px}
 .stat-sub{font-size:11px;color:var(--slate);margin-top:6px}
 .stat-trend-up{font-size:11px;color:var(--teal);margin-top:6px;font-family:var(--font-mono)}
 
@@ -165,7 +214,7 @@ tbody tr:hover td{background:var(--navy-light);cursor:pointer}
 .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(6px);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;animation:fadeIn .15s ease}
 .modal{background:var(--navy-mid);border-radius:var(--radius-lg);width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 32px 80px rgba(0,0,0,.6),0 0 0 1px var(--border);border:1px solid var(--border2)}
 .modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
-.modal-title{font-family:var(--font-head);font-size:16px;font-weight:700;color:#fff}
+.modal-title{font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--dark)}
 .modal-close{font-size:18px;color:var(--slate);cursor:pointer;line-height:1;background:none;border:none;padding:0;transition:color .15s}
 .modal-close:hover{color:var(--red)}
 .modal-body{padding:20px 24px}
@@ -178,10 +227,11 @@ tbody tr:hover td{background:var(--navy-light);cursor:pointer}
 .toast-error{background:rgba(61,0,20,0.95);color:var(--red);border-color:rgba(255,76,106,0.3)}
 .toast-warning{background:rgba(61,46,0,0.95);color:var(--amber);border-color:rgba(240,180,41,0.3)}
 
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.3)}}
 /* ── MISC ── */
 .filter-tabs{display:flex;gap:4px}
 .filter-tab{padding:6px 13px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;cursor:pointer;border:1px solid var(--border);color:var(--slate);background:transparent;transition:all .15s;font-family:var(--font-body)}
-.filter-tab.active{background:var(--teal-dim);color:var(--teal);border-color:rgba(0,229,160,0.35)}
+.filter-tab.active{background:var(--teal-light);color:var(--teal);border-color:rgba(0,229,160,0.35)}
 .filter-tab:hover:not(.active){background:var(--navy-light);color:var(--dark)}
 .room-card{background:var(--navy-mid);border-radius:var(--radius);padding:14px;border:1px solid var(--border);cursor:pointer;transition:all .18s}
 .room-card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3);border-color:var(--border2)}
@@ -198,10 +248,10 @@ tbody tr:hover td{background:var(--navy-light);cursor:pointer}
 .settings-layout{display:flex;height:100%}
 .settings-nav-item{padding:10px 18px;font-size:12.5px;font-weight:500;color:var(--slate);cursor:pointer;border-left:2px solid transparent;transition:all .15s;display:flex;align-items:center;gap:8px}
 .settings-nav-item:hover{background:var(--navy-light);color:var(--dark)}
-.settings-nav-item.active{color:var(--teal);background:var(--teal-pale);border-left-color:var(--teal);font-weight:600}
+.settings-nav-item.active{color:var(--teal);background:var(--teal-light);border-left-color:var(--teal);font-weight:600}
 .notif-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)}
 .notif-row:last-child{border-bottom:none}
-.section-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:#fff;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);letter-spacing:-.3px}
+.section-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--dark);margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);letter-spacing:-.3px}
 .divider{height:1px;background:var(--border);margin:12px 0}
 .empty-state{text-align:center;padding:60px 20px;color:var(--slate)}
 .empty-icon{font-size:42px;margin-bottom:12px;opacity:.6}
@@ -230,9 +280,21 @@ tbody tr:hover td{background:var(--navy-light);cursor:pointer}
 .auth-left{flex:1;padding:52px;display:flex;flex-direction:column;justify-content:center;position:relative;overflow:hidden;background:transparent}
 .auth-canvas{position:absolute;inset:0;z-index:0;width:100%;height:100%}
 .auth-left-content{position:relative;z-index:1}
-.auth-right{width:440px;flex-shrink:0;background:var(--navy-mid);padding:48px;display:flex;flex-direction:column;justify-content:center;box-shadow:-20px 0 60px rgba(0,0,0,.4);border-left:1px solid var(--border)}
+.auth-right{width:440px;flex-shrink:0;background:var(--navy-mid);padding:48px;display:flex;flex-direction:column;justify-content:center;box-shadow:-20px 0 60px rgba(0,0,0,.4);border-left:1px solid var(--border);overflow-y:auto;transition:background .25s}
 
-/* ── LIVE INDICATOR ── */
+/* ── CLOCK & THEME TOGGLE ── */
+.topbar-clock-wrap { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 16px; border-left:1px solid var(--border); border-right:1px solid var(--border); margin:0 8px; }
+.topbar-clock { font-family:var(--font-mono); font-size:15px; font-weight:600; color:var(--teal); letter-spacing:2px; line-height:1; }
+.topbar-date { font-family:var(--font-mono); font-size:9px; color:var(--slate); letter-spacing:1px; text-transform:uppercase; margin-top:2px; }
+.theme-toggle-btn { display:inline-flex; align-items:center; gap:6px; padding:6px 12px; border-radius:20px; border:1px solid var(--border); background:var(--navy-light); color:var(--slate); font-size:11px; font-weight:600; cursor:pointer; font-family:var(--font-body); transition:all .18s; white-space:nowrap; }
+.theme-toggle-btn:hover { border-color:var(--teal); color:var(--teal); }
+/* ── M2M BILLING STYLES ── */
+.m2m-auto-badge { display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:100px; font-size:10px; font-weight:700; font-family:var(--font-mono); background:rgba(0,229,160,0.1); color:var(--teal); border:1px solid rgba(0,229,160,0.25); margin-left:8px; }
+[data-theme="light"] .m2m-auto-badge { background:rgba(0,140,94,0.1); color:var(--teal); border-color:rgba(0,140,94,0.25); }
+.m2m-notify-card { background:var(--amber-light); border:1px solid rgba(240,180,41,0.3); border-radius:var(--radius); padding:14px 16px; margin-bottom:14px; display:flex; align-items:flex-start; gap:12px; }
+[data-theme="light"] .m2m-notify-card { background:rgba(160,104,0,0.07); border-color:rgba(160,104,0,0.25); }
+.m2m-overdue-card { background:var(--red-light); border:1px solid rgba(255,76,106,0.3); border-radius:var(--radius); padding:14px 16px; margin-bottom:14px; display:flex; align-items:flex-start; gap:12px; }
+[data-theme="light"] .m2m-overdue-card { background:rgba(192,0,46,0.07); border-color:rgba(192,0,46,0.25); }
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block;animation:pulse-dot 2s ease infinite;box-shadow:0 0 8px rgba(0,229,160,.7)}
 
 /* ── NOTIFICATIONS ── */
@@ -240,15 +302,15 @@ tbody tr:hover td{background:var(--navy-light);cursor:pointer}
 .notif-bell-btn{width:36px;height:36px;border-radius:8px;background:var(--navy-light);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--slate);transition:all .18s;flex-shrink:0}
 .notif-bell-btn:hover{background:var(--teal-dim);color:var(--teal);border-color:rgba(0,229,160,0.3)}
 .notif-bell-btn.has-unread{color:var(--teal);border-color:rgba(0,229,160,0.35);background:rgba(0,229,160,0.08)}
-.notif-count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-family:var(--font-mono);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--navy-mid);box-shadow:0 0 8px rgba(255,76,106,0.5);animation:glowPulse 2s infinite}
+.notif-count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-family:var(--font-mono);font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 4px;border:2px solid var(--bg);box-shadow:0 0 8px rgba(255,76,106,0.5);animation:glowPulse 2s infinite}
 .notif-panel{position:fixed;top:calc(var(--topbar-h) + 6px);right:12px;width:360px;max-height:520px;background:var(--navy-mid);border:1px solid var(--border2);border-radius:var(--radius-lg);box-shadow:0 24px 60px rgba(0,0,0,.5),0 0 0 1px rgba(0,229,160,0.05);z-index:800;display:flex;flex-direction:column;animation:slideInRight .2s ease}
 .notif-panel-head{padding:14px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
-.notif-panel-title{font-family:var(--font-head);font-size:14px;font-weight:700;color:#fff}
+.notif-panel-title{font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--dark)}
 .notif-panel-actions{display:flex;align-items:center;gap:6px}
 .notif-list{overflow-y:auto;flex:1}
 .notif-item{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;position:relative}
 .notif-item:last-child{border-bottom:none}
-.notif-item:hover{background:rgba(255,255,255,0.03)}
+.notif-item:hover{background:rgba(128,128,128,0.05)}
 .notif-item.unread{background:rgba(0,229,160,0.04)}
 .notif-item.unread::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--teal);border-radius:0 2px 2px 0}
 .notif-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px}
@@ -257,7 +319,7 @@ tbody tr:hover td{background:var(--navy-light);cursor:pointer}
 .ni-red{background:var(--red-light);color:var(--red)}
 .ni-blue{background:var(--blue-light);color:var(--blue)}
 .ni-purple{background:var(--purple-light);color:var(--purple)}
-.notif-item-title{font-size:12.5px;font-weight:600;color:#fff;margin-bottom:3px;line-height:1.3}
+.notif-item-title{font-size:12.5px;font-weight:600;color:var(--dark);margin-bottom:3px;line-height:1.3}
 .notif-item-body{font-size:11.5px;color:var(--slate);line-height:1.5}
 .notif-item-time{font-family:var(--font-mono);font-size:10px;color:var(--slate-light);margin-top:4px}
 .notif-empty{padding:50px 20px;text-align:center;color:var(--slate)}
@@ -598,7 +660,7 @@ function renderNotifList() {
       ${list.length === 0 ? `
         <div class="notif-empty">
           <div class="notif-empty-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
-          <p style="font-size:13px;font-weight:600;color:#fff;margin-bottom:4px;">${notifActiveTab==='unread'?'All caught up!':'No notifications'}</p>
+          <p style="font-size:13px;font-weight:600;color:var(--dark);margin-bottom:4px;">${notifActiveTab==='unread'?'All caught up!':'No notifications'}</p>
           <p style="font-size:12px;">New activity will appear here.</p>
         </div>` :
         list.map(n => `
@@ -694,7 +756,7 @@ function generateSystemNotifications() {
     const suspended = db.landlords.filter(l => l.status === 'suspended');
     const highMaint = db.maintenance.filter(m => m.priority === 'high' && m.status === 'open');
     if(db.landlords.length === 0)
-      auto({ title:'No Landlords Yet', body:'No landlord has been added. Click "+ Add Landlord" to create one.', type:'system', role:'System Admin', route:'/admin-landlords' });
+      auto({ title:'No Landlords Yet', body:'No landlord has registered yet. They can create their own account from the login page.', type:'system', role:'System Admin', route:'/admin-landlords' });
     else
       auto({ title:'System Overview', body:`${active.length} active landlord${active.length!==1?'s':''}${suspended.length>0?' · '+suspended.length+' suspended':''} · ${db.rooms.length} rooms · ${db.tenants.length} tenants.`, type:'success', role:'System Admin', route:'/dashboard' });
     if(suspended.length > 0)
@@ -783,6 +845,8 @@ function resolve() {
 // ══════════════════════════════════════════════════
 let isAuthed = false;
 
+let _m2mRanThisSession = false;
+
 function buildShell() {
   if(!isAuthed) { navigate('/login'); return; }
   document.getElementById('app').innerHTML = `
@@ -794,6 +858,12 @@ function buildShell() {
       </div>
     </div>`;
   renderSidebar();
+  // Run month-to-month auto billing only once per login session
+  if(!_m2mRanThisSession) {
+    _m2mRanThisSession = true;
+    runM2MAutoBilling();
+    runM2MReminders();
+  }
 }
 
 function renderSidebar() {
@@ -854,7 +924,7 @@ function renderSidebar() {
       <div class="user-chip">
         <div class="user-av" style="background:${avBg[db.currentUser.avColor]||avBg.teal}">${db.currentUser.initials}</div>
         <div><div class="user-name">${db.currentUser.name}</div><div class="user-role">${db.currentUser.role}</div></div>
-        <div style="margin-left:auto;cursor:pointer;color:var(--slate);font-size:14px;transition:color .15s;" onmouseenter="this.style.color='var(--red)'" onmouseleave="this.style.color='var(--slate)'" onclick="db.currentUser=null;isAuthed=false;navHistory=[];navigate('/login');" title="Log out"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+        <div style="margin-left:auto;cursor:pointer;color:var(--slate);font-size:14px;transition:color .15s;" onmouseenter="this.style.color='var(--red)'" onmouseleave="this.style.color='var(--slate)'" onclick="db.currentUser=null;isAuthed=false;navHistory=[];_m2mRanThisSession=false;navigate('/login');" title="Log out"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
       </div>
     </div>`;
   document.querySelectorAll('.nav-item[data-r]').forEach(el=>el.addEventListener('click',()=>navigate(el.dataset.r)));
@@ -876,7 +946,14 @@ function setTopbar(title, actions='') {
       <span class="live-dot"></span>
       <span style="font-size:11px;color:var(--slate-light);font-weight:500;">${db.currentUser.role}</span>
     </div>
+    <div class="topbar-clock-wrap">
+      <div class="topbar-clock" id="topbar-clock">--:--:--</div>
+      <div class="topbar-date" id="topbar-date">--- --, ----</div>
+    </div>
     <div class="topbar-actions">
+      <button class="theme-toggle-btn" id="theme-toggle-btn" onclick="toggleTheme()" title="Toggle light/dark mode">
+        <span id="theme-icon">${document.documentElement.getAttribute('data-theme')==='light'?'🌙':'☀️'}</span><span id="theme-label">${document.documentElement.getAttribute('data-theme')==='light'?'Dark':'Light'}</span>
+      </button>
       ${actions}
       <div class="notif-bell-wrap">
         <button class="notif-bell-btn" id="notif-bell" onclick="toggleNotifPanel()" title="Notifications">
@@ -887,6 +964,8 @@ function setTopbar(title, actions='') {
     </div>`;
   // Update badge after rendering topbar
   setTimeout(renderNotifBadge, 0);
+  // Immediately update clock display
+  updateTopbarClock();
 }
 function getBody() { return document.getElementById('page-body'); }
 
@@ -894,21 +973,23 @@ function getBody() { return document.getElementById('page-body'); }
 // PAGE: AUTH
 // ══════════════════════════════════════════════════
 function pageAuth() {
-  // Determine which roles have already been registered
-  const hasAdmin    = registeredUsers.some(u => u.role === 'System Admin');
-  const hasLandlord = registeredUsers.some(u => u.role === 'Landlord');
-
   document.getElementById('app').innerHTML = `
     <div class="auth-layout">
       <div class="auth-left">
         <canvas class="auth-canvas" id="auth-canvas"></canvas>
         <div class="auth-left-content">
-          <div style="font-family:var(--font-head);font-size:34px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-1px;">BH<span style="color:var(--teal);text-shadow:0 0 30px rgba(0,229,160,0.5);">MS</span></div>
-          <div style="font-family:var(--font-head);font-size:26px;font-weight:700;color:#fff;line-height:1.3;margin-bottom:14px;letter-spacing:-.5px;">Manage your boarding<br>house smarter.</div>
-          <div style="color:rgba(255,255,255,.6);font-size:14px;line-height:1.7;margin-bottom:32px;">All-in-one platform for landlords and tenants.</div>
+          <div style="font-family:var(--font-head);font-size:34px;font-weight:800;color:var(--dark);margin-bottom:8px;letter-spacing:-1px;">BH<span style="color:var(--teal);text-shadow:0 0 30px rgba(0,229,160,0.5);">MS</span></div>
+          <div style="font-family:var(--font-head);font-size:26px;font-weight:700;color:var(--dark);line-height:1.3;margin-bottom:14px;letter-spacing:-.5px;">Manage your boarding<br>house smarter.</div>
+          <div style="color:var(--slate);font-size:14px;line-height:1.7;margin-bottom:32px;">All-in-one platform for landlords and tenants.</div>
           ${['Smart room & tenant management','Automated billing & receipts','Real-time maintenance tracking','Role-based secure access','Revenue analytics & reports'].map((f,i)=>`
-            <div style="display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.85);font-size:13px;margin-bottom:12px;animation:fadeIn .5s ease both;animation-delay:${0.1+i*0.08}s;">
-              <div style="width:24px;height:24px;border-radius:50%;background:rgba(0,229,160,.15);border:1px solid rgba(0,229,160,.4);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>${f}</div>`).join('')}
+            <div style="display:flex;align-items:center;gap:10px;color:var(--dark);font-size:13px;margin-bottom:12px;animation:fadeIn .5s ease both;animation-delay:${0.1+i*0.08}s;">
+              <div style="width:24px;height:24px;border-radius:50%;background:var(--teal-light);border:1px solid rgba(0,229,160,.4);color:var(--teal);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>${f}</div>`).join('')}
+          <div style="margin-top:24px;">
+            <button class="theme-toggle-btn" onclick="toggleTheme()" id="auth-theme-btn" style="font-size:12px;">
+              <span id="auth-theme-icon">${document.documentElement.getAttribute('data-theme')==='light'?'🌙':'☀️'}</span>
+              <span id="auth-theme-label">${document.documentElement.getAttribute('data-theme')==='light'?'Dark Mode':'Light Mode'}</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -975,11 +1056,13 @@ function pageAuth() {
 
   // ── Render panels ──
   function renderLogin() {
-    const hasAny = registeredUsers.length > 0;
+    const hasAny      = registeredUsers.length > 0;
+    const hasAdmin    = registeredUsers.some(u => u.role === 'System Admin');
+    const hasLandlord = registeredUsers.some(u => u.role === 'Landlord');
     document.getElementById('auth-panel').innerHTML = `
       <div style="animation:fadeIn .3s ease both;">
         <div style="margin-bottom:28px;">
-          <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:#fff;margin-bottom:4px;letter-spacing:-.5px;">Welcome back</div>
+          <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--dark);margin-bottom:4px;letter-spacing:-.5px;">Welcome back</div>
           <div class="text-sm">Sign in to your BHMS account</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;">
@@ -999,7 +1082,7 @@ function pageAuth() {
             ].map(([label, role, ico, btnText])=>`
               <div style="padding:12px 8px;background:var(--navy-light);border-radius:10px;text-align:center;border:1px solid var(--border);${(role==='admin'&&hasAdmin)||(role==='landlord'&&hasLandlord)?'opacity:.6;':''}">
                 <div style="display:flex;justify-content:center;margin-bottom:6px;color:var(--teal);">${ico}</div>
-                <div style="font-size:11px;font-weight:700;color:#fff;margin-bottom:4px;">${label}</div>
+                <div style="font-size:11px;font-weight:700;color:var(--dark);margin-bottom:4px;">${label}</div>
                 <button class="btn btn-ghost btn-sm" style="width:100%;font-size:10px;padding:4px 6px;${(role==='admin'&&hasAdmin)||(role==='landlord'&&hasLandlord)?'cursor:default;color:var(--teal);border-color:rgba(0,229,160,0.3);':''}" 
                   data-reg-role="${role}" ${(role==='admin'&&hasAdmin)||(role==='landlord'&&hasLandlord)?'disabled':''}>
                   ${(role==='admin'&&hasAdmin)||(role==='landlord'&&hasLandlord) ? icoCheck+' '+btnText : btnText}
@@ -1029,9 +1112,9 @@ function pageAuth() {
   function renderForgotPassword() {
     document.getElementById('auth-panel').innerHTML = `
       <div style="animation:fadeIn .3s ease both;">
-        <button id="fp-back" style="background:none;border:none;color:var(--slate);cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:20px;padding:0;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='var(--slate)'">${icoBack} Back to sign in</button>
+        <button id="fp-back" style="background:none;border:none;color:var(--slate);cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:20px;padding:0;" onmouseenter="this.style.color='var(--dark)'" onmouseleave="this.style.color='var(--slate)'">${icoBack} Back to sign in</button>
         <div style="margin-bottom:24px;">
-          <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:#fff;margin-bottom:4px;letter-spacing:-.4px;">Reset Password</div>
+          <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--dark);margin-bottom:4px;letter-spacing:-.4px;">Reset Password</div>
           <div class="text-sm">Enter the email address on your account and we'll verify it.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;">
@@ -1062,23 +1145,23 @@ function pageAuth() {
     const hasQ = user.securityQ && user.securityA;
     document.getElementById('auth-panel').innerHTML = `
       <div style="animation:fadeIn .3s ease both;">
-        <button id="sq-back" style="background:none;border:none;color:var(--slate);cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:20px;padding:0;" onmouseenter="this.style.color='#fff'" onmouseleave="this.style.color='var(--slate)'">${icoBack} Back</button>
+        <button id="sq-back" style="background:none;border:none;color:var(--slate);cursor:pointer;display:flex;align-items:center;gap:6px;font-size:12px;margin-bottom:20px;padding:0;" onmouseenter="this.style.color='var(--dark)'" onmouseleave="this.style.color='var(--slate)'">${icoBack} Back</button>
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:14px;background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.2);border-radius:10px;">
           <div style="width:40px;height:40px;border-radius:50%;background:var(--teal-dim);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;font-weight:700;color:var(--teal);">${user.initials||user.name.slice(0,2).toUpperCase()}</div>
           <div>
-            <div style="font-size:13px;font-weight:700;color:#fff;">${user.name}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--dark);">${user.name}</div>
             <div style="font-size:11px;color:var(--slate);">${user.email} · ${user.role}</div>
           </div>
         </div>
         <div style="margin-bottom:20px;">
-          <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:#fff;margin-bottom:4px;letter-spacing:-.3px;">Security Verification</div>
+          <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--dark);margin-bottom:4px;letter-spacing:-.3px;">Security Verification</div>
           <div class="text-sm">Answer your security question to continue.</div>
         </div>
         ${hasQ ? `
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div class="form-group">
             <label class="form-label">Security Question</label>
-            <div style="padding:10px 14px;background:var(--navy-light);border:1px solid var(--border);border-radius:8px;font-size:13px;color:#fff;">${user.securityQ}</div>
+            <div style="padding:10px 14px;background:var(--navy-light);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--dark);">${user.securityQ}</div>
           </div>
           <div class="form-group">
             <label class="form-label">Your Answer</label>
@@ -1129,8 +1212,8 @@ function pageAuth() {
           <div style="font-size:12px;color:var(--teal);font-weight:600;">Identity verified — set your new password</div>
         </div>
         <div style="margin-bottom:20px;">
-          <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:#fff;margin-bottom:4px;letter-spacing:-.4px;">New Password</div>
-          <div class="text-sm">Choose a strong password for <strong style="color:#fff;">${user.name}</strong>.</div>
+          <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--dark);margin-bottom:4px;letter-spacing:-.4px;">New Password</div>
+          <div class="text-sm">Choose a strong password for <strong style="color:var(--dark);">${user.name}</strong>.</div>
         </div>
         <div style="display:flex;flex-direction:column;gap:14px;">
           <div class="form-group">
@@ -1215,7 +1298,7 @@ function pageAuth() {
         <div style="width:64px;height:64px;border-radius:50%;background:rgba(0,229,160,0.1);border:2px solid rgba(0,229,160,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 20px;color:var(--teal);">
           <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </div>
-        <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-.4px;">Password Updated!</div>
+        <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--dark);margin-bottom:8px;letter-spacing:-.4px;">Password Updated!</div>
         <div style="font-size:13px;color:var(--slate);margin-bottom:24px;line-height:1.6;">
           Your password has been successfully reset.<br>You can now sign in with your new password.
         </div>
@@ -1274,7 +1357,7 @@ function pageAuth() {
             onmouseleave="this.style.background='var(--navy-light)';this.style.color='var(--slate)';this.style.borderColor='var(--border)'"
           >${icoBack} Back</button>
           <div>
-            <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:#fff;letter-spacing:-.4px;">Create Account</div>
+            <div style="font-family:var(--font-head);font-size:20px;font-weight:800;color:var(--dark);letter-spacing:-.4px;">Create Account</div>
             <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
               <span style="display:inline-flex;align-items:center;gap:4px;background:${roleBg};color:${roleColor};border:1px solid ${roleBorder};border-radius:100px;padding:2px 10px;font-size:11px;font-weight:700;font-family:var(--font-mono);">${roleIco} ${roleLabel}</span>
             </div>
@@ -1389,8 +1472,8 @@ function pageAuth() {
     document.getElementById('auth-panel').innerHTML = `
       <div style="animation:fadeIn .3s ease both;text-align:center;padding:20px 0;">
         <div style="color:var(--teal);margin-bottom:18px;display:flex;justify-content:center;">${icoCheckCircle}</div>
-        <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:#fff;margin-bottom:8px;letter-spacing:-.4px;">Account Created!</div>
-        <div style="font-size:13px;color:var(--slate);margin-bottom:6px;">Welcome to BHMS, <strong style="color:#fff;">${name}</strong>.</div>
+        <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--dark);margin-bottom:8px;letter-spacing:-.4px;">Account Created!</div>
+        <div style="font-size:13px;color:var(--slate);margin-bottom:6px;">Welcome to BHMS, <strong style="color:var(--dark);">${name}</strong>.</div>
         <div style="display:inline-block;background:var(--navy-light);border:1px solid var(--border);border-radius:8px;padding:8px 16px;margin-bottom:24px;">
           <span style="font-family:var(--font-mono);font-size:11px;color:var(--teal);">${roleLabel}</span>
           <span style="font-size:11px;color:var(--slate);margin-left:8px;">${email}</span>
@@ -1532,7 +1615,7 @@ function pageDashboardAdmin() {
     l.rooms = db.rooms.length;
   });
   generateSystemNotifications();
-  setTopbar('System Overview', `<button class="btn btn-primary" onclick="navigate('/admin-landlords')">+ Add Landlord</button>`);
+  setTopbar('System Overview', ``);
   const totalLandlords  = db.landlords.length;
   const activeLandlords = db.landlords.filter(l=>l.status==='active').length;
   const totalRooms      = db.rooms.length;
@@ -1552,9 +1635,8 @@ function pageDashboardAdmin() {
         <span style="font-size:28px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
         <div>
           <div style="font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--purple);">Welcome, Admin!</div>
-          <div class="text-xs" style="margin-top:2px;">Start by adding your first landlord account.</div>
+          <div class="text-xs" style="margin-top:2px;">Landlords will appear here automatically once they register from the login page.</div>
         </div>
-        <button class="btn btn-sm" style="margin-left:auto;background:var(--purple);color:#fff;" onclick="navigate('/admin-landlords')">+ Add First Landlord</button>
       </div>
     </div>` : ''}
 
@@ -1571,8 +1653,7 @@ function pageDashboardAdmin() {
           ? `<div class="empty-state" style="padding:40px 20px;">
                <div class="empty-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
                <p style="font-weight:600;margin-bottom:6px;">No landlords yet</p>
-               <p style="font-size:12px;margin-bottom:14px;">Add the first landlord account to get started.</p>
-               <button class="btn btn-primary btn-sm" onclick="navigate('/admin-landlords')">+ Add Landlord</button>
+               <p style="font-size:12px;color:var(--slate);">Landlords will appear here once they register from the login page.</p>
              </div>`
           : `<div class="table-wrap"><table><thead><tr><th>Name</th><th>House</th><th>Rooms</th><th>Status</th><th></th></tr></thead><tbody>
               ${db.landlords.map(l=>`<tr style="${l.status==='suspended'?'opacity:.65;':''}" >
@@ -1673,7 +1754,7 @@ function pageDashboardTenant() {
             : db.announcements.map(a=>`<div style="padding:12px 18px;border-bottom:1px solid var(--border);">
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
               ${a.important?'<span style="font-family:var(--font-mono);font-size:10px;font-weight:700;background:var(--red-light);color:var(--red);padding:2px 6px;border-radius:4px;">IMPORTANT</span>':''}
-              <span style="font-size:12.5px;font-weight:600;color:#fff;">${a.title}</span>
+              <span style="font-size:12.5px;font-weight:600;color:var(--dark);">${a.title}</span>
             </div>
             <div class="text-xs">${a.body.slice(0,80)}...</div>
             <div class="text-xs" style="margin-top:4px;color:var(--slate-light);">${fmtDate(a.date)}</div>
@@ -1698,11 +1779,15 @@ function pageDashboardTenant() {
 function tenantPayInvoice(invId) {
   const inv = db.invoices.find(i=>i.id===invId);
   if(!inv) return;
-  openModal({title:`Pay ${inv.number}`,body:`
+  const bd = inv.breakdown || {};
+  const hasBreakdown = bd.rent !== undefined;
+  openModal({title:`Pay ${inv.number||inv.label||'Invoice'}`,body:`
     <div class="invoice-preview" style="margin-bottom:16px;">
-      <div class="inv-line"><span>Rent</span><span>${fmtCur(inv.breakdown.rent)}</span></div>
-      <div class="inv-line"><span>Water</span><span>${fmtCur(inv.breakdown.water)}</span></div>
-      <div class="inv-line"><span>Electricity</span><span>${fmtCur(inv.breakdown.electricity)}</span></div>
+      ${hasBreakdown ? `
+      <div class="inv-line"><span>Rent</span><span>${fmtCur(bd.rent)}</span></div>
+      <div class="inv-line"><span>Water</span><span>${fmtCur(bd.water||0)}</span></div>
+      <div class="inv-line"><span>Electricity</span><span>${fmtCur(bd.electricity||0)}</span></div>` :
+      `<div class="inv-line"><span>${inv.label||inv.period||'Monthly Rent'}</span><span>${fmtCur(inv.amount)}</span></div>`}
       <div class="inv-line total"><span>Total Due</span><span>${fmtCur(inv.amount)}</span></div>
     </div>
     <div class="form-group"><label class="form-label">Payment Method</label>
@@ -1749,7 +1834,7 @@ function pageAdminLandlords() {
     if(u) { l.name=u.name; l.email=u.email; l.phone=u.phone||'—'; l.suspended=u.suspended||false; if(u.suspended) l.status='suspended'; }
     l.rooms = db.rooms.length;
   });
-  setTopbar('Landlord Management', `<button class="btn btn-primary" id="add-landlord-btn">+ Add Landlord</button>`);
+  setTopbar('Landlord Management', ``);
 
   const suspendedCount = db.landlords.filter(l=>l.status==='suspended').length;
   const activeCount    = db.landlords.filter(l=>l.status==='active').length;
@@ -1768,9 +1853,8 @@ function pageAdminLandlords() {
       ${db.landlords.length === 0
         ? `<div class="empty-state" style="padding:60px 20px;">
             <div class="empty-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-            <p style="font-weight:600;font-size:13px;color:#fff;margin-bottom:6px;">No landlords yet</p>
-            <p style="font-size:12px;margin-bottom:16px;">Add the first landlord to start managing properties.</p>
-            <button class="btn btn-primary btn-sm" onclick="document.getElementById('add-landlord-btn').click()">+ Add First Landlord</button>
+            <p style="font-weight:600;font-size:13px;color:var(--dark);margin-bottom:6px;">No landlords registered yet</p>
+            <p style="font-size:12px;color:var(--slate);">Landlords automatically appear here once they create their account from the login page.</p>
            </div>`
         : `<div class="table-wrap"><table>
             <thead><tr><th>Name</th><th>Email</th><th>Boarding House</th><th>Rooms</th><th>Since</th><th>Status</th><th>Actions</th></tr></thead>
@@ -1799,48 +1883,10 @@ function pageAdminLandlords() {
   </div>`;
 
   // Wire all button events via JS (not inline onclick — avoids issues with quotes in IDs)
-  document.getElementById('add-landlord-btn').addEventListener('click', adminAddLandlord);
   document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => adminViewLandlord(btn.dataset.view)));
   document.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click', () => adminEditLandlord(btn.dataset.edit)));
   document.querySelectorAll('[data-toggle]').forEach(btn => btn.addEventListener('click', () => adminToggleLandlord(btn.dataset.toggle)));
   document.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click', () => adminDeleteLandlord(btn.dataset.delete)));
-}
-
-// ── Admin: Add landlord ──────────────────────────────────────────────────────
-function adminAddLandlord() {
-  openModal({ title:'Add New Landlord', body:`
-    <div class="form-grid">
-      <div class="form-group"><label class="form-label">Full Name *</label><input class="form-input" id="al-name" placeholder="e.g. Maria Dela Cruz"/></div>
-      <div class="form-group"><label class="form-label">Email *</label><input class="form-input" id="al-email" type="email" placeholder="maria@email.com"/></div>
-      <div class="form-group form-full"><label class="form-label">Boarding House Name</label><input class="form-input" id="al-house" placeholder="e.g. Dela Cruz Residences"/></div>
-      <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="al-phone" placeholder="+63 9XX XXX XXXX"/></div>
-      <div class="form-group"><label class="form-label">Temporary Password *</label><input class="form-input" id="al-pwd" type="password" placeholder="Min 6 characters"/></div>
-    </div>`,
-    confirmText:'Create Account',
-    onConfirm: ov => {
-      const name  = ov.querySelector('#al-name').value.trim();
-      const email = ov.querySelector('#al-email').value.trim().toLowerCase();
-      const house = ov.querySelector('#al-house').value.trim();
-      const phone = ov.querySelector('#al-phone').value.trim();
-      const pwd   = ov.querySelector('#al-pwd').value;
-      if(!name)              { showToast('Name is required','error'); return; }
-      if(!email)             { showToast('Email is required','error'); return; }
-      if(!/\S+@\S+\.\S+/.test(email)) { showToast('Enter a valid email','error'); return; }
-      if(!pwd||pwd.length<6) { showToast('Password must be at least 6 characters','error'); return; }
-      if(findUserByEmail(email)) { showToast('An account with this email already exists','error'); return; }
-      const id = 'u'+Date.now();
-      const avC = ['teal','purple','red','amber','green','blue'][registeredUsers.length%6];
-      const inits = name.split(' ').map(n=>n[0]).join('').slice(0,2).toUpperCase();
-      // Add to registeredUsers so they can log in
-      registeredUsers.push({ id, name, email, password:pwd, phone, role:'Landlord', initials:inits, avColor:avC, tenantId:null, suspended:false });
-      // Add to db.landlords so admin can see them
-      db.landlords.push({ id, name, email, phone:phone||'—', house:house||'Not set yet', status:'active', rooms:0, since:new Date().toISOString().slice(0,10) });
-      db.auditLogs.unshift({ user:db.currentUser.name, action:'Created landlord account', target:name, at:new Date().toLocaleString('en-PH') });
-      ov.remove();
-      showToast(`${name}'s account created successfully!`,'success');
-      pageAdminLandlords();
-    }
-  });
 }
 
 // ── Admin: View landlord details ─────────────────────────────────────────────
@@ -1851,7 +1897,7 @@ function adminViewLandlord(id) {
     <div style="display:flex;align-items:center;gap:14px;padding-bottom:16px;margin-bottom:16px;border-bottom:1px solid var(--border);">
       ${av(l.name,'lg')}
       <div>
-        <div style="font-weight:700;font-size:15px;color:#fff;">${l.name}</div>
+        <div style="font-weight:700;font-size:15px;color:var(--dark);">${l.name}</div>
         <div style="font-size:12px;color:var(--slate);margin-top:2px;">${l.email}</div>
         <div style="margin-top:6px;">${badge(l.status)}${l.status==='suspended'?'<span style="margin-left:8px;font-size:11px;color:var(--red);">Login is blocked</span>':''}</div>
       </div>
@@ -1860,7 +1906,7 @@ function adminViewLandlord(id) {
       ${[['Boarding House',l.house||'Not set'],['Phone',l.phone||'Not provided'],['Member Since',fmtDate(l.since)],['Rooms Managed',l.rooms||0],['Tenants',db.tenants.length],['Total Revenue',fmtCur(db.monthlyRevenue.reduce((s,m)=>s+m.amount,0))]].map(([k,v])=>`
         <div style="background:var(--navy-light);border-radius:8px;padding:10px 12px;border:1px solid var(--border);">
           <div style="font-family:var(--font-mono);font-size:10px;color:var(--slate);text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px;">${k}</div>
-          <div style="font-weight:600;font-size:13px;color:#fff;">${v}</div>
+          <div style="font-weight:600;font-size:13px;color:var(--dark);">${v}</div>
         </div>`).join('')}
     </div>`,
     confirmText:'Close', confirmClass:'btn-ghost', onConfirm: ov=>ov.remove()
@@ -1922,7 +1968,7 @@ function adminToggleLandlord(id) {
     title: isSuspending ? 'Suspend Landlord Account' : 'Reactivate Landlord Account',
     body: `<div style="text-align:center;padding:12px 0;">
       <div style="font-size:44px;margin-bottom:12px;">${isSuspending?'🔒':'🔓'}</div>
-      <p style="font-weight:700;color:#fff;font-size:14px;margin-bottom:10px;">${isSuspending?'Suspend':'Activate'} <span style="color:${isSuspending?'var(--red)':'var(--teal)'};">${l.name}</span>?</p>
+      <p style="font-weight:700;color:var(--dark);font-size:14px;margin-bottom:10px;">${isSuspending?'Suspend':'Activate'} <span style="color:${isSuspending?'var(--red)':'var(--teal)'};">${l.name}</span>?</p>
       <p style="color:var(--slate);font-size:12px;line-height:1.7;">${isSuspending
         ? 'This will immediately block their login. Their data is preserved and can be reactivated at any time.'
         : 'This will restore their access. They will be able to log in immediately.'}
@@ -1956,7 +2002,7 @@ function adminDeleteLandlord(id) {
     title: 'Delete Landlord Account',
     body: `<div style="text-align:center;padding:12px 0;">
       <div style="font-size:44px;margin-bottom:12px;">⚠️</div>
-      <p style="font-weight:700;color:#fff;font-size:14px;margin-bottom:10px;">Delete <span style="color:var(--red);">${l.name}</span>?</p>
+      <p style="font-weight:700;color:var(--dark);font-size:14px;margin-bottom:10px;">Delete <span style="color:var(--red);">${l.name}</span>?</p>
       <p style="color:var(--slate);font-size:12px;line-height:1.7;">This will permanently delete this account. Their rooms and tenants will remain in the system.</p>
     </div>`,
     confirmText: 'Delete Account',
@@ -2078,7 +2124,7 @@ function pageMyRoom() {
         ${vacantRooms.length === 0 ? `
           <div class="empty-state" style="padding:56px 20px;background:transparent;">
             <div style="display:flex;justify-content:center;margin-bottom:14px;color:var(--slate);opacity:.3;">${iHome}</div>
-            <p style="font-weight:600;color:#fff;margin-bottom:6px;">No rooms available yet</p>
+            <p style="font-weight:600;color:var(--dark);margin-bottom:6px;">No rooms available yet</p>
             <p style="font-size:12px;">The landlord hasn't added rooms yet. Check back soon.</p>
           </div>
         ` : `
@@ -2092,7 +2138,7 @@ function pageMyRoom() {
                 onmouseleave="this.style.borderColor='var(--border)';this.style.background='var(--navy-light)';this.style.transform='translateY(0)'"
               >
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;">
-                  <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:#fff;letter-spacing:-1px;">Rm ${r.number}</div>
+                  <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--dark);letter-spacing:-1px;">Rm ${r.number}</div>
                   ${badge(isPartial?'partial':'vacant')}
                 </div>
                 <div style="font-size:12px;color:var(--slate);margin-bottom:2px;">${r.type}</div>
@@ -2138,7 +2184,7 @@ function pageMyRoom() {
                 ${iHome}
               </div>
               <div>
-                <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:#fff;letter-spacing:-1px;">Room ${room.number}</div>
+                <div style="font-family:var(--font-head);font-size:26px;font-weight:800;color:var(--dark);letter-spacing:-1px;">Room ${room.number}</div>
                 <div class="text-sm">${room.type} · Floor ${room.floor}</div>
                 <div style="margin-top:6px;">${badge(room.status)}</div>
               </div>
@@ -2154,7 +2200,7 @@ function pageMyRoom() {
               ${[['Room Type', room.type], ['Floor', 'Floor ' + room.floor], ['Monthly Rate', fmtCur(room.price)], ['Status', room.status]].map(([l, v]) => `
                 <div style="background:var(--navy-light);border-radius:8px;padding:10px 12px;border:1px solid var(--border);">
                   <div style="font-family:var(--font-mono);font-size:10px;color:var(--slate);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;">${l}</div>
-                  <div style="font-weight:600;font-size:13px;color:#fff;">${v}</div>
+                  <div style="font-weight:600;font-size:13px;color:var(--dark);">${v}</div>
                 </div>`).join('')}
             </div>
 
@@ -2175,7 +2221,7 @@ function pageMyRoom() {
               ${[['Lease Start', fmtDate(tenant.leaseStart)], ['Lease End', fmtDate(tenant.leaseEnd)], ['Move-in Date', fmtDate(tenant.leaseStart)], ['Lease Status', tenant.status]].map(([l, v]) => `
                 <div style="background:var(--navy-light);border-radius:8px;padding:10px 12px;border:1px solid var(--border);">
                   <div style="font-family:var(--font-mono);font-size:10px;color:var(--slate);text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;">${l}</div>
-                  <div style="font-weight:600;font-size:13px;color:#fff;">${v}</div>
+                  <div style="font-weight:600;font-size:13px;color:var(--dark);">${v}</div>
                 </div>`).join('')}
             </div>
           </div>
@@ -2199,6 +2245,11 @@ function pageMyRoom() {
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
               View Announcements
             </button>
+            <div style="border-top:1px solid var(--border);margin:2px 0;"></div>
+            <button class="btn btn-danger btn-full" style="justify-content:flex-start;gap:10px;" onclick="tenantLeaveRoom()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              Leave Room
+            </button>
           </div>
         </div>
 
@@ -2209,7 +2260,7 @@ function pageMyRoom() {
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border);">
                 <div class="avatar av-teal av-lg">${landlord.initials}</div>
                 <div>
-                  <div style="font-weight:700;font-size:13px;color:#fff;">${landlord.name}</div>
+                  <div style="font-weight:700;font-size:13px;color:var(--dark);">${landlord.name}</div>
                   <div class="text-sm">Landlord</div>
                 </div>
               </div>
@@ -2243,16 +2294,20 @@ function pageMyInvoices() {
     <div class="card">
       <div class="card-header"><div class="card-title">Invoice History</div></div>
       <div class="table-wrap"><table><thead><tr><th>Invoice #</th><th>Period</th><th>Rent</th><th>Utilities</th><th>Total</th><th>Due Date</th><th>Status</th><th></th></tr></thead><tbody>
-        ${myInvoices.map(inv=>`<tr>
-          <td class="td-mono">${inv.number}</td>
-          <td class="text-sm">${inv.period}</td>
-          <td>${fmtCur(inv.breakdown.rent)}</td>
-          <td class="text-sm">${fmtCur(inv.breakdown.water+inv.breakdown.electricity)}</td>
+        ${myInvoices.map(inv=>{
+          const bd = inv.breakdown || {};
+          const rent = bd.rent !== undefined ? fmtCur(bd.rent) : '—';
+          const utils = (bd.water !== undefined || bd.electricity !== undefined) ? fmtCur((bd.water||0)+(bd.electricity||0)) : '—';
+          return `<tr>
+          <td class="td-mono">${inv.number||('INV-'+inv.id.slice(-4))}</td>
+          <td class="text-sm">${inv.label||inv.period||'—'}</td>
+          <td>${rent}</td>
+          <td class="text-sm">${utils}</td>
           <td style="font-weight:700;">${fmtCur(inv.amount)}</td>
           <td class="text-xs">${fmtDate(inv.dueDate)}</td>
           <td>${badge(inv.status)}</td>
           <td>${inv.status!=='paid'?`<button class="btn btn-primary btn-sm" onclick="tenantPayInvoice('${inv.id}')">Pay Now</button>`:`<button class="btn btn-ghost btn-sm" onclick="showToast('Receipt downloaded','success')">Receipt</button>`}</td>
-        </tr>`).join('')}
+        </tr>`;}).join('')}
       </tbody></table></div>
     </div>
   </div>`;
@@ -2289,6 +2344,65 @@ function tenantChooseRoom(roomId) {
 }
 
 // ══════════════════════════════════════════════════
+// TENANT: LEAVE ROOM
+// ══════════════════════════════════════════════════
+function tenantLeaveRoom() {
+  const tid    = db.currentUser.tenantId;
+  const tenant = db.tenants.find(t => t.id === tid);
+  const room   = tenant ? db.rooms.find(r => r.id === tenant.roomId) : null;
+  if(!tenant || !room) { showToast('No room assigned.', 'error'); return; }
+
+  const unpaid = db.invoices.filter(i => i.tenantId === tid && i.status !== 'paid');
+
+  openModal({
+    title: 'Leave Room',
+    body: `
+      <div style="text-align:center;padding:10px 0 6px;">
+        <div style="width:64px;height:64px;border-radius:50%;background:rgba(255,76,106,0.12);border:2px solid rgba(255,76,106,0.3);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--red);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        </div>
+        <div style="font-family:var(--font-head);font-size:17px;font-weight:800;color:var(--dark);margin-bottom:6px;">Leave Room ${room.number}?</div>
+        <div style="font-size:13px;color:var(--slate);line-height:1.7;margin-bottom:16px;">
+          You are about to vacate <strong style="color:var(--dark);">Room ${room.number} — ${room.type}, Floor ${room.floor}</strong>.<br>
+          This will unassign you from the room immediately.
+        </div>
+        ${unpaid.length > 0 ? `
+        <div style="background:rgba(240,180,41,0.1);border:1px solid rgba(240,180,41,0.35);border-radius:8px;padding:12px 14px;text-align:left;display:flex;gap:10px;align-items:flex-start;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div style="font-size:12px;color:var(--amber);font-weight:600;">
+            You have <strong>${unpaid.length} unpaid invoice${unpaid.length > 1 ? 's' : ''}</strong>. Please settle your balance before leaving.
+          </div>
+        </div>` : ''}
+      </div>`,
+    confirmText: unpaid.length > 0 ? 'Pay Bills First' : 'Yes, Leave Room',
+    confirmClass: 'btn-danger',
+    onConfirm: ov => {
+      if(unpaid.length > 0) {
+        ov.remove();
+        navigate('/my-invoices');
+        showToast('Please settle your unpaid bills first.', 'warning');
+        return;
+      }
+      // Remove tenant from room
+      room.tenantIds = (room.tenantIds || []).filter(id => id !== tid);
+      if(room.tenantId === tid) delete room.tenantId;
+      room.status = roomStatusFromOccupancy(room);
+      // Clear tenant room assignment
+      tenant.roomId  = null;
+      tenant.leaseEnd = new Date().toISOString().slice(0, 10);
+      // Audit log + notifications
+      db.auditLogs.unshift({ user: db.currentUser.name, action: `Vacated Room ${room.number}`, target: `Room ${room.number}`, at: new Date().toLocaleString('en-PH') });
+      pushNotif({ title: 'Tenant Vacated Room', body: `${tenant.name} has left Room ${room.number}. The room is now ${room.status}.`, type: 'warning', role: 'Landlord', route: '/tenants' });
+      pushNotif({ title: 'Tenant Vacated Room', body: `${tenant.name} has left Room ${room.number}.`, type: 'warning', role: 'System Admin', route: '/tenants' });
+      ov.remove();
+      showToast(`You have successfully left Room ${room.number}.`, 'success');
+      generateSystemNotifications();
+      pageMyRoom();
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════
 // PAGE: ROOMS
 // ══════════════════════════════════════════════════
 let roomFilter = 'all';
@@ -2320,7 +2434,7 @@ function drawRooms() {
       </div>
     </div>
     <div class="card" style="margin-bottom:16px;padding:14px 18px;">
-      <div class="flex-between" style="margin-bottom:8px;"><span style="font-size:12px;font-weight:600;color:#fff;">Occupancy</span><span style="font-size:12px;font-weight:700;color:var(--teal);">${totalSlots>0?Math.round(usedSlots/totalSlots*100):0}% (${usedSlots}/${totalSlots} tenant slots)</span></div>
+      <div class="flex-between" style="margin-bottom:8px;"><span style="font-size:12px;font-weight:600;color:var(--dark);">Occupancy</span><span style="font-size:12px;font-weight:700;color:var(--teal);">${totalSlots>0?Math.round(usedSlots/totalSlots*100):0}% (${usedSlots}/${totalSlots} tenant slots)</span></div>
       <div style="height:6px;background:var(--navy-light);border-radius:4px;overflow:hidden;"><div style="width:${totalSlots>0?Math.round(usedSlots/totalSlots*100):0}%;height:100%;background:linear-gradient(90deg,var(--teal),var(--blue));border-radius:4px;"></div></div>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px;">
@@ -2332,7 +2446,7 @@ function drawRooms() {
         const isFull = roomIsFull(room);
         return `<div class="room-card ${room.status}" data-rid="${room.id}">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;">
-            <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:#fff;">${room.number}</div>
+            <div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--dark);">${room.number}</div>
             <span class="text-xs" style="color:var(--slate);">F${room.floor}</span>
           </div>
           <div class="text-xs" style="margin:2px 0 4px;color:var(--slate);">${room.type}</div>
@@ -2344,7 +2458,7 @@ function drawRooms() {
             <span style="font-size:10px;font-family:var(--font-mono);color:${isFull?'var(--teal)':occ>0?'var(--blue)':'var(--slate)'};">${occ}/${cap}</span>
           </div>
           <div class="text-xs" style="margin-bottom:6px;min-height:14px;">
-            ${tenantNames.length>0 ? tenantNames.map(n=>`<div style="color:#fff;font-weight:500;">${n}</div>`).join('') : '<span style="color:var(--slate);">— Vacant —</span>'}
+            ${tenantNames.length>0 ? tenantNames.map(n=>`<div style="color:var(--dark);font-weight:500;">${n}</div>`).join('') : '<span style="color:var(--slate);">— Vacant —</span>'}
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;">${badge(room.status)}${canEdit?`<button class="btn btn-ghost btn-sm" data-edit="${room.id}">Edit</button>`:''}</div>
         </div>`;
@@ -2368,8 +2482,8 @@ function roomDetailModal(id) {
   openModal({title:`Room ${r.number} Details`,body:`
     <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px;">
       <div style="width:60px;height:60px;border-radius:12px;background:var(--teal-dim);border:1px solid rgba(0,229,160,0.2);display:flex;align-items:center;justify-content:center;font-size:28px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
-      <div><div style="font-size:18px;font-weight:700;color:#fff;">Room ${r.number}</div><div class="text-sm">${r.type} · Floor ${r.floor}</div><div style="margin-top:4px;display:flex;gap:6px;align-items:center;">${badge(r.status)}<span style="font-size:11px;font-family:var(--font-mono);color:var(--teal);">${occ}/${cap} tenants</span></div></div>
-      <div style="margin-left:auto;text-align:right;"><div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:#fff;">${fmtCur(r.price)}</div><div class="text-xs">per month</div></div>
+      <div><div style="font-size:18px;font-weight:700;color:var(--dark);">Room ${r.number}</div><div class="text-sm">${r.type} · Floor ${r.floor}</div><div style="margin-top:4px;display:flex;gap:6px;align-items:center;">${badge(r.status)}<span style="font-size:11px;font-family:var(--font-mono);color:var(--teal);">${occ}/${cap} tenants</span></div></div>
+      <div style="margin-left:auto;text-align:right;"><div style="font-family:var(--font-head);font-size:22px;font-weight:800;color:var(--dark);">${fmtCur(r.price)}</div><div class="text-xs">per month</div></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
       ${[['Type',r.type],['Rate',fmtCur(r.price)],['Floor',r.floor],['Capacity',`${cap} tenant${cap>1?'s':''}`]].map(([l,v])=>`<div><div class="text-xs" style="text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;">${l}</div><div style="font-weight:500;">${v}</div></div>`).join('')}
@@ -2384,7 +2498,7 @@ function roomDetailModal(id) {
     ${tenants.length>0 ? `
       <div style="padding:14px;background:rgba(0,229,160,0.06);border-radius:8px;border:1px solid rgba(0,229,160,0.2);">
         <div class="text-xs" style="color:var(--teal);text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:10px;">Current Tenants (${occ}/${cap})</div>
-        ${tenants.map(t=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">${av(t.name)}<div><div style="font-weight:700;font-size:13px;color:#fff;">${t.name}</div><div class="text-xs">${t.email} · ${t.phone}</div></div></div>`).join('')}
+        ${tenants.map(t=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">${av(t.name)}<div><div style="font-weight:700;font-size:13px;color:var(--dark);">${t.name}</div><div class="text-xs">${t.email} · ${t.phone}</div></div></div>`).join('')}
         ${occ < cap ? `<div style="margin-top:8px;padding:6px 10px;background:rgba(0,140,255,0.08);border-radius:6px;font-size:11px;color:var(--blue);">${cap-occ} slot${cap-occ>1?'s':''} still available</div>` : ''}
       </div>`
     : '<div class="alert-info">This room is currently unoccupied.</div>'}
@@ -2491,15 +2605,16 @@ function drawTenants() {
     <div class="card">
       <div class="card-header"><div class="card-title">All Tenants</div><span class="badge badge-teal" style="margin-left:8px;">${tenants.length} shown</span></div>
       <div class="table-wrap"><table>
-        <thead><tr><th>Tenant</th><th>Room</th><th>Contact</th><th>Move-in</th><th>Lease End</th><th>Balance</th><th>Status</th><th></th></tr></thead>
+        <thead><tr><th>Tenant</th><th>Room</th><th>Contact</th><th>Move-in</th><th>Lease End</th><th>Due Day</th><th>Balance</th><th>Status</th><th></th></tr></thead>
         <tbody>
-          ${tenants.length===0?`<tr><td colspan="8"><div class="empty-state"><div class="empty-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>No tenants found</h3></div></td></tr>`:
-            tenants.map(t=>{const room=db.rooms.find(r=>roomTenants(r).includes(t.id));return`
-              <tr><td><div style="display:flex;align-items:center;gap:10px;">${av(t.name)}<div><div style="font-weight:600;font-size:13px;color:#fff;">${t.name}</div><div class="text-xs">${t.email}</div></div></div></td>
+          ${tenants.length===0?`<tr><td colspan="9"><div class="empty-state"><div class="empty-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h3>No tenants found</h3></div></td></tr>`:
+            tenants.map(t=>{const room=db.rooms.find(r=>roomTenants(r).includes(t.id));const pd=t.payDay||5;const pdLabel=`${pd}${pd===1?'st':pd===2?'nd':pd===3?'rd':'th'}`;return`
+              <tr><td><div style="display:flex;align-items:center;gap:10px;">${av(t.name)}<div><div style="font-weight:600;font-size:13px;color:var(--dark);">${t.name}</div><div class="text-xs">${t.email}</div></div></div></td>
               <td><span class="td-mono">${room?.number||'—'}</span></td>
               <td class="text-sm">${t.phone}</td>
               <td class="text-sm">${fmtDate(t.leaseStart)}</td>
               <td class="text-sm">${fmtDate(t.leaseEnd)}</td>
+              <td><span class="badge badge-blue"><span class="bdot"></span>${pdLabel}</span></td>
               <td style="font-weight:700;color:${t.balance>0?'var(--red)':'var(--green)'};">${fmtCur(t.balance)}</td>
               <td>${badge(t.status)}</td>
               <td><div style="display:flex;gap:6px;"><button class="btn btn-ghost btn-sm" data-view="${t.id}">View</button>${canEdit?`<button class="btn btn-ghost btn-sm" data-edit="${t.id}">Edit</button>`:''}</div></td></tr>`;}).join('')}
@@ -2517,7 +2632,7 @@ function tenantDetailModal(id) {
   const invs=db.invoices.filter(i=>i.tenantId===t.id);
   openModal({title:'Tenant Profile',body:`
     <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border);">
-      ${av(t.name,'lg')}<div><div style="font-size:18px;font-weight:700;color:#fff;">${t.name}</div><div class="text-sm">${t.email} · ${t.phone}</div><div style="margin-top:6px;">${badge(t.status)}</div></div>
+      ${av(t.name,'lg')}<div><div style="font-size:18px;font-weight:700;color:var(--dark);">${t.name}</div><div class="text-sm">${t.email} · ${t.phone}</div><div style="margin-top:6px;">${badge(t.status)}</div></div>
       <div style="margin-left:auto;text-align:right;"><div style="font-size:22px;font-weight:700;color:${t.balance>0?'var(--red)':'var(--green)'};">${fmtCur(t.balance)}</div><div class="text-xs">Balance</div></div>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px;">
@@ -2525,9 +2640,13 @@ function tenantDetailModal(id) {
       <div><div class="text-xs" style="text-transform:uppercase;margin-bottom:2px;">Rent</div><div style="font-weight:500;">${fmtCur(room?.price||0)}/mo</div></div>
       <div><div class="text-xs" style="text-transform:uppercase;margin-bottom:2px;">Lease Start</div><div style="font-weight:500;">${fmtDate(t.leaseStart)}</div></div>
       <div><div class="text-xs" style="text-transform:uppercase;margin-bottom:2px;">Lease End</div><div style="font-weight:500;">${fmtDate(t.leaseEnd)}</div></div>
+      <div style="grid-column:1/-1;background:var(--teal-pale);border:1px solid rgba(0,229,160,0.2);border-radius:8px;padding:10px 14px;display:flex;align-items:center;gap:10px;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div><div style="font-size:12px;color:var(--teal);font-weight:700;">Monthly Due Day</div><div style="font-size:13px;color:var(--dark);">Every <strong>${t.payDay||5}${(t.payDay||5)===1?'st':(t.payDay||5)===2?'nd':(t.payDay||5)===3?'rd':'th'}</strong> of the month — bill auto-generated &amp; tenant notified automatically</div></div>
+      </div>
     </div>
     <div class="text-xs" style="text-transform:uppercase;letter-spacing:.5px;font-weight:700;margin-bottom:10px;">Recent Invoices</div>
-    ${invs.slice(0,3).map(inv=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border-radius:6px;margin-bottom:6px;"><div><div style="font-size:12px;font-weight:600;color:#fff;">${inv.period}</div><div class="text-xs" style="font-family:var(--font-mono),monospace;">${inv.number}</div></div><div style="text-align:right;"><div style="font-size:13px;font-weight:700;">${fmtCur(inv.amount)}</div>${badge(inv.status)}</div></div>`).join('')}
+    ${invs.slice(0,3).map(inv=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;background:var(--bg);border-radius:6px;margin-bottom:6px;"><div><div style="font-size:12px;font-weight:600;color:var(--dark);">${inv.period}</div><div class="text-xs" style="font-family:var(--font-mono),monospace;">${inv.number}</div></div><div style="text-align:right;"><div style="font-size:13px;font-weight:700;">${fmtCur(inv.amount)}</div>${badge(inv.status)}</div></div>`).join('')}
   `,confirmText: canEdit ? 'Edit' : 'Close', confirmClass: canEdit ? 'btn-primary' : 'btn-ghost',
   onConfirm:ov=>{ov.remove(); if(canEdit) editTenantModal(id);}});
 }
@@ -2552,6 +2671,13 @@ function addTenantModal() {
       </div>
       <div class="form-group"><label class="form-label">Lease Start</label><input class="form-input" id="ts" type="date" value="${new Date().toISOString().split('T')[0]}"/></div>
       <div class="form-group"><label class="form-label">Lease End</label><input class="form-input" id="tend" type="date" value="${new Date(new Date().setFullYear(new Date().getFullYear()+1)).toISOString().split('T')[0]}"/></div>
+      <div class="form-group form-full">
+        <label class="form-label">Monthly Due Day *</label>
+        <select class="form-select" id="tpd">
+          ${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28].map(d=>`<option value="${d}" ${d===5?'selected':''}>${d}${d===1?'st':d===2?'nd':d===3?'rd':'th'} of every month</option>`).join('')}
+        </select>
+        <div style="font-size:11px;color:var(--slate);margin-top:4px;">📅 Bills will be auto-generated and tenants notified on this day each month.</div>
+      </div>
     </div>`,
   confirmText:'Add Tenant',onConfirm:ov=>{
     const n=ov.querySelector('#tn').value.trim(),e=ov.querySelector('#te').value.trim(),ph=ov.querySelector('#tph').value.trim(),rid=ov.querySelector('#tr').value;
@@ -2561,7 +2687,8 @@ function addTenantModal() {
     migrateRoomSchema(room);
     if(roomIsFull(room)){showToast(`Room ${room.number} is already full (${roomCapacity(room)}/${roomCapacity(room)})`, 'error');return;}
     const nid='t'+Date.now();
-    db.tenants.push({id:nid,name:n,email:e,phone:ph,roomId:rid,leaseStart:ov.querySelector('#ts').value,leaseEnd:ov.querySelector('#tend').value,avatar:'teal',balance:0,status:'active'});
+    const payDay=parseInt(ov.querySelector('#tpd').value)||5;
+    db.tenants.push({id:nid,name:n,email:e,phone:ph,roomId:rid,leaseStart:ov.querySelector('#ts').value,leaseEnd:ov.querySelector('#tend').value,avatar:'teal',balance:0,status:'active',payDay});
     room.tenantIds.push(nid);
     room.status = roomStatusFromOccupancy(room);
     ov.remove();showToast(`${n} added to Room ${room.number}!`,'success');drawTenants();
@@ -2576,6 +2703,12 @@ function editTenantModal(id) {
       <div class="form-group"><label class="form-label">Phone</label><input class="form-input" id="tph" value="${t.phone}"/></div>
       <div class="form-group"><label class="form-label">Status</label><select class="form-select" id="tst">${['active','pending','overdue','inactive'].map(s=>`<option ${t.status===s?'selected':''}>${s}</option>`).join('')}</select></div>
       <div class="form-group"><label class="form-label">Lease End</label><input class="form-input" id="tlend" type="date" value="${t.leaseEnd}"/></div>
+      <div class="form-group form-full">
+        <label class="form-label">Monthly Due Day</label>
+        <select class="form-select" id="tlpd">
+          ${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28].map(d=>`<option value="${d}" ${d===(t.payDay||5)?'selected':''}>${d}${d===1?'st':d===2?'nd':d===3?'rd':'th'} of every month</option>`).join('')}
+        </select>
+      </div>
     </div>`,
   confirmText:'Save',onConfirm:ov=>{
     t.name=ov.querySelector('#tn').value.trim()||t.name;
@@ -2583,6 +2716,7 @@ function editTenantModal(id) {
     t.phone=ov.querySelector('#tph').value.trim()||t.phone;
     t.status=ov.querySelector('#tst').value;
     t.leaseEnd=ov.querySelector('#tlend').value||t.leaseEnd;
+    t.payDay=parseInt(ov.querySelector('#tlpd').value)||t.payDay||5;
     ov.remove();showToast('Tenant updated!','success');drawTenants();
   }});
 }
@@ -2597,24 +2731,67 @@ function pageBilling() {
   if(db.currentUser.role === 'Tenant') { navigate('/my-invoices'); return; }
   buildShell();
   const isAdmin = db.currentUser.role === 'System Admin';
-  setTopbar('Billing & Payments',`<button class="btn btn-ghost" id="bill-export-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export</button>${!isAdmin?'<button class="btn btn-primary" id="gen-btn">+ Generate Bills</button>':''}`);
+  setTopbar('Billing & Payments',`<span style="font-size:11px;color:var(--teal);font-family:var(--font-mono);display:flex;align-items:center;gap:5px;padding:5px 10px;background:var(--teal-light);border-radius:6px;border:1px solid rgba(0,229,160,0.2);"><span style="width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 6px var(--teal);animation:pulse 2s infinite;display:inline-block;"></span>Auto-billing ON</span><button class="btn btn-ghost" id="bill-export-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Export</button>`);
   drawBilling();
   document.getElementById('bill-export-btn')?.addEventListener('click',()=>showToast('Billing report exported!','success'));
-  document.getElementById('gen-btn')?.addEventListener('click',generateBillsModal);
 }
 function drawBilling() {
   const collected=db.payments.reduce((s,p)=>s+p.amount,0);
   const outstanding=db.invoices.filter(i=>i.status!=='paid').reduce((s,i)=>s+i.amount,0);
-  const counts={all:db.invoices.length,paid:db.invoices.filter(i=>i.status==='paid').length,pending:db.invoices.filter(i=>i.status==='pending').length,overdue:db.invoices.filter(i=>i.status==='overdue').length};
-  let invs=db.invoices;if(billFilter!=='all')invs=invs.filter(i=>i.status===billFilter);
-  const pInv=invs.find(i=>i.status==='overdue')||invs[0];
-  const pTenant=pInv?db.tenants.find(t=>t.id===pInv.tenantId):null;
-  const pRoom=pTenant?db.rooms.find(r=>roomTenants(r).includes(pTenant.id)):null;
+  const counts={all:db.invoices.length,paid:db.invoices.filter(i=>i.status==='paid').length,pending:db.invoices.filter(i=>i.status==='pending'||i.status==='unpaid').length,overdue:db.invoices.filter(i=>i.status==='overdue').length};
+  let invs=db.invoices;if(billFilter==='pending')invs=invs.filter(i=>i.status==='pending'||i.status==='unpaid');else if(billFilter!=='all')invs=invs.filter(i=>i.status===billFilter);
+  // Compute next due date across all active tenant schedules
+  const today=new Date();today.setHours(0,0,0,0);
+  const activeTenants=db.tenants.filter(t=>t.status!=='inactive'&&t.payDay);
+  const nextDues=activeTenants.map(t=>{
+    const d=t.payDay||5;
+    const candidate=new Date(today.getFullYear(),today.getMonth(),d);
+    if(candidate<today) candidate.setMonth(candidate.getMonth()+1);
+    return candidate;
+  }).sort((a,b)=>a-b);
+  const nextDueDate=nextDues[0];
+  const nextDueStr=nextDueDate?nextDueDate.toLocaleDateString('en-PH',{month:'short',day:'numeric'}):'—';
+  const daysToNext=nextDueDate?Math.ceil((nextDueDate-today)/(1000*60*60*24)):null;
+  const nextDueSub=daysToNext===0?'Due TODAY!':(daysToNext===1?'Tomorrow':(daysToNext!==null?`in ${daysToNext} days`:''));
+
+  // Build payment schedule for right column
+  const scheduleRows = activeTenants.map(t=>{
+    const d=t.payDay||5;
+    const candidate=new Date(today.getFullYear(),today.getMonth(),d);
+    if(candidate<today) candidate.setMonth(candidate.getMonth()+1);
+    const daysLeft=Math.ceil((candidate-today)/(1000*60*60*24));
+    const room=db.rooms.find(r=>r.id===t.roomId);
+    const pendingInv=db.invoices.filter(i=>i.tenantId===t.id&&i.status!=='paid');
+    return {t,room,candidate,daysLeft,pendingInv};
+  }).sort((a,b)=>a.daysLeft-b.daysLeft);
+
+  const m2mInvoices = db.invoices.filter(i => i.m2m);
+  const m2mOverdue  = m2mInvoices.filter(i => i.status === 'overdue');
+  const m2mPending  = m2mInvoices.filter(i => i.status !== 'paid');
+  const now2 = new Date();
+  const currentMonthLabel = `${_MONTHS[now2.getMonth()]} ${now2.getFullYear()}`;
+
   getBody().innerHTML=`<div class="fade-in">
+    ${m2mOverdue.length > 0 ? `
+    <div class="m2m-overdue-card" style="margin-bottom:14px;">
+      <span style="font-size:20px;flex-shrink:0;">🔴</span>
+      <div>
+        <div style="font-weight:700;font-size:13px;color:var(--red);margin-bottom:3px;">${m2mOverdue.length} Month-to-Month Invoice${m2mOverdue.length>1?'s':''} Overdue</div>
+        <div style="font-size:12px;color:var(--slate);">Auto-reminders have been sent. Please follow up with the affected tenants.</div>
+      </div>
+    </div>` : ''}
+    ${m2mPending.length > 0 ? `
+    <div class="m2m-notify-card" style="margin-bottom:14px;">
+      <span style="font-size:20px;flex-shrink:0;">📅</span>
+      <div>
+        <div style="font-weight:700;font-size:13px;color:var(--amber);margin-bottom:3px;">${m2mPending.length} Pending Month-to-Month Payment${m2mPending.length>1?'s':''} — ${currentMonthLabel}</div>
+        <div style="font-size:12px;color:var(--slate);">Auto-generated invoices for this month. Payment reminders sent automatically on due day and 3 days before.</div>
+      </div>
+    </div>` : ''}
     <div class="grid-3" style="margin-bottom:18px;">
-      <div class="stat-card sc-teal"><div class="stat-icon si-teal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="stat-label">Total Collected</div><div class="stat-value">${fmtCur(collected)}</div><div class="stat-trend-up"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> This Month</div></div>
+      <div class="stat-card sc-teal"><div class="stat-icon si-teal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="stat-label">Total Collected</div><div class="stat-value">${fmtCur(collected)}</div><div class="stat-trend-up"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> All time</div></div>
       <div class="stat-card sc-red"><div class="stat-icon si-red"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div><div class="stat-label">Outstanding</div><div class="stat-value" style="color:var(--red);">${fmtCur(outstanding)}</div><div class="stat-sub">${counts.overdue} overdue</div></div>
-      <div class="stat-card sc-amber"><div class="stat-icon si-amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="stat-label">Next Due Date</div><div class="stat-value" style="font-family:var(--font-mono);font-size:20px;color:var(--amber);">Feb 5</div><div class="stat-sub">${db.tenants.length} invoices</div></div>
+      <div class="stat-card sc-amber"><div class="stat-icon si-amber"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div class="stat-label">Next Due Date</div><div class="stat-value" style="font-family:var(--font-mono);font-size:20px;color:var(--amber);">${nextDueStr}</div><div class="stat-sub">${nextDueSub}</div></div>
     </div>
     <div class="two-pane">
       <div>
@@ -2626,7 +2803,8 @@ function drawBilling() {
           <tbody>
             ${invs.map(inv=>{const t=db.tenants.find(t=>t.id===inv.tenantId);const r=db.rooms.find(r=>roomTenants(r).includes(inv.tenantId));return t?`
               <tr><td><div style="display:flex;align-items:center;gap:8px;">${av(t.name)}<div><div style="font-weight:600;font-size:12.5px;">${t.name}</div><div class="text-xs">Room ${r?.number||'?'}</div></div></div></td>
-              <td class="td-mono" style="font-size:11px;">${inv.number}</td><td class="text-sm">${inv.period}</td>
+              <td class="td-mono" style="font-size:11px;">${inv.m2m ? `<span class="m2m-auto-badge">M2M</span>` : (inv.number||'—')}</td>
+              <td class="text-sm">${inv.label || inv.period || '—'}</td>
               <td style="font-weight:700;">${fmtCur(inv.amount)}</td>
               <td class="text-sm" style="color:${inv.status==='overdue'?'var(--red)':'inherit'};">${fmtDate(inv.dueDate)}</td>
               <td>${badge(inv.status)}</td>
@@ -2635,29 +2813,42 @@ function drawBilling() {
         </table></div></div>
       </div>
       <div>
-        ${pInv&&pTenant?`<div class="invoice-preview">
-          <div class="flex-between" style="margin-bottom:12px;">
-            <div><div style="font-size:18px;font-weight:700;color:#fff;">Invoice</div><div class="text-xs" style="font-family:var(--font-mono),monospace;">${pInv.number}</div></div>${badge(pInv.status)}
+        <!-- Payment Schedule Panel -->
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header" style="background:var(--teal-pale);border-bottom-color:rgba(0,229,160,0.2);">
+            <div class="card-title" style="color:var(--teal);">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;margin-right:6px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Auto Payment Schedule
+            </div>
+            <span style="font-size:10px;color:var(--slate);font-family:var(--font-mono);">${activeTenants.length} tenants</span>
           </div>
-          <div class="divider"></div>
-          <div style="margin-bottom:12px;"><div style="font-size:13px;font-weight:600;color:#fff;">${pTenant.name}</div><div class="text-xs">Room ${pRoom?.number||'?'} · ${pRoom?.type||''}</div></div>
-          <div class="flex-between" style="margin-bottom:12px;">
-            <div><div class="text-xs">Period</div><div style="font-weight:600;font-size:13px;">${pInv.period}</div></div>
-            <div style="text-align:right;"><div class="text-xs">Due</div><div style="font-weight:600;font-size:13px;color:${pInv.status==='overdue'?'var(--red)':'var(--dark)'};">${fmtDate(pInv.dueDate)}</div></div>
-          </div>
-          <div class="divider"></div>
-          <div class="inv-line"><span>Monthly Rent</span><span>${fmtCur(pInv.breakdown?.rent||0)}</span></div>
-          <div class="inv-line"><span>Water Bill</span><span>${fmtCur(pInv.breakdown?.water||0)}</span></div>
-          <div class="inv-line"><span>Electricity</span><span>${fmtCur(pInv.breakdown?.electricity||0)}</span></div>
-          <div class="inv-line total"><span>Total Due</span><span>${fmtCur(pInv.amount)}</span></div>
-          <div style="display:flex;gap:8px;margin-top:16px;">
-            ${pInv.status!=='paid'?`<button class="btn btn-primary" style="flex:1;justify-content:center;" data-pay="${pInv.id}">Record Payment</button>`:`<div style="flex:1;background:var(--green-light);color:var(--teal);padding:10px;border-radius:6px;text-align:center;font-size:13px;font-weight:600;"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><polyline points="20 6 9 17 4 12"/></svg> Paid ${fmtDate(pInv.paidDate)}</div>`}
-            <button class="btn btn-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></button><button class="btn btn-ghost"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></button>
-          </div>
-        </div>`:``}
-        <div class="card mt16">
+          ${scheduleRows.length===0?`<div style="padding:20px;text-align:center;color:var(--slate);font-size:12.5px;">No active tenants with a payment schedule yet.<br><span style="font-size:11px;">Add tenants and set their due day.</span></div>`:
+            scheduleRows.map(({t,room,candidate,daysLeft,pendingInv})=>{
+              const urgency=daysLeft<0?'overdue':daysLeft===0?'today':daysLeft<=3?'urgent':'ok';
+              const dotColor=urgency==='overdue'?'var(--red)':urgency==='today'?'var(--amber)':urgency==='urgent'?'var(--blue)':'var(--teal)';
+              const countdownColor=urgency==='overdue'?'var(--red)':urgency==='today'?'var(--amber)':urgency==='urgent'?'var(--blue)':'var(--slate)';
+              const countdownBg=urgency==='overdue'?'var(--red-light)':urgency==='today'?'var(--amber-light)':urgency==='urgent'?'var(--blue-light)':'var(--navy-light)';
+              const countdownText=urgency==='overdue'?`${-daysLeft}d overdue`:urgency==='today'?'TODAY!':daysLeft===1?'Tomorrow':`${daysLeft}d`;
+              const hasPending=pendingInv.length>0;
+              return `<div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);">
+                <div style="width:8px;height:8px;border-radius:50%;background:${dotColor};box-shadow:0 0 6px ${dotColor};flex-shrink:0;"></div>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-size:12.5px;font-weight:600;color:var(--dark);">${t.name}</div>
+                  <div class="text-xs">Room ${room?.number||'?'} · Due every ${t.payDay||5}${t.payDay===1?'st':t.payDay===2?'nd':t.payDay===3?'rd':'th'}</div>
+                  ${hasPending?`<div style="font-size:10.5px;color:var(--amber);margin-top:1px;">⚠ ${pendingInv.length} unpaid invoice${pendingInv.length>1?'s':''}</div>`:''}
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-family:var(--font-mono);font-size:10px;font-weight:700;padding:3px 8px;border-radius:100px;background:${countdownBg};color:${countdownColor};">${countdownText}</div>
+                  <div style="font-size:10px;color:var(--slate);margin-top:3px;">${candidate.toLocaleDateString('en-PH',{month:'short',day:'numeric'})}</div>
+                </div>
+              </div>`;
+            }).join('')}
+        </div>
+        <!-- Recent Payments -->
+        <div class="card">
           <div class="card-header"><div class="card-title">Recent Payments</div></div>
-          ${db.payments.slice(0,4).map(p=>{const t=db.tenants.find(t=>t.id===p.tenantId);return t?`
+          ${db.payments.length===0?`<div style="padding:16px;text-align:center;color:var(--slate);font-size:12px;">No payments recorded yet.</div>`:
+          db.payments.slice(0,4).map(p=>{const t=db.tenants.find(t=>t.id===p.tenantId);return t?`
             <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--border);">${av(t.name)}
               <div><div style="font-size:12.5px;font-weight:600;">${t.name}</div><div class="text-xs">${p.method} · ${fmtDate(p.paidAt)}</div></div>
               <div style="margin-left:auto;text-align:right;"><div style="font-weight:700;color:var(--green);">${fmtCur(p.amount)}</div><div class="text-xs" style="font-family:var(--font-mono),monospace;">${p.reference}</div></div>
@@ -2673,7 +2864,7 @@ function payModal(invId) {
   const inv=db.invoices.find(i=>i.id===invId);const t=inv?db.tenants.find(t=>t.id===inv.tenantId):null;if(!inv||!t)return;
   openModal({title:'Record Payment',body:`
     <div style="background:rgba(0,229,160,0.06);padding:14px;border-radius:8px;margin-bottom:16px;border:1px solid rgba(0,229,160,0.2);">
-      <div style="font-weight:700;font-size:15px;color:#fff;">${t.name}</div><div class="text-xs">${inv.number} · ${inv.period}</div>
+      <div style="font-weight:700;font-size:15px;color:var(--dark);">${t.name}</div><div class="text-xs">${inv.number} · ${inv.period}</div>
       <div style="font-size:22px;font-weight:700;color:var(--teal);margin-top:6px;">${fmtCur(inv.amount)}</div>
     </div>
     <div class="form-grid">
@@ -2705,72 +2896,163 @@ function payModal(invId) {
     ov.remove();showToast(`Payment of ${fmtCur(inv.amount)} recorded!`,'success');drawBilling();renderSidebar();
   }});
 }
-function generateBillsModal() {
+// ══════════════════════════════════════════════════
+// AUTOMATIC BILLING ENGINE
+// Each tenant has a payDay (1–28). On that day every
+// month the system auto-generates their invoice and
+// sends them a payment notification. No manual action
+// needed from the landlord.
+// ══════════════════════════════════════════════════
+
+const sentBillNotifs   = new Set(); // key: tenantId:YYYY-MM  (bill created)
+const sentReminderKeys = new Set(); // key: invoiceId:tier    (reminder sent)
+
+/**
+ * Compute this month's due date for a tenant given their payDay.
+ * Returns a Date object.
+ */
+function tenantDueDateThisMonth(tenant) {
   const now = new Date();
-  const months = [];
-  for(let i = -1; i <= 3; i++) {
-    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-    months.push(d.toLocaleDateString('en-PH', {month:'long', year:'numeric'}));
-  }
-  const defaultDue = new Date(now.getFullYear(), now.getMonth()+1, 5).toISOString().slice(0,10);
-  openModal({title:'Generate Monthly Bills',body:`
-    <div class="alert-info">This will generate invoices for all active tenants and automatically notify them of their due date.</div>
-    <div class="form-grid">
-      <div class="form-group"><label class="form-label">Billing Period</label><select class="form-select" id="gen-period">${months.map((m,i)=>`<option ${i===1?'selected':''}>${m}</option>`).join('')}</select></div>
-      <div class="form-group"><label class="form-label">Due Date</label><input class="form-input" type="date" id="gen-due" value="${defaultDue}"/></div>
-      <div class="form-group"><label class="form-label">Water Bill (₱)</label><input class="form-input" type="number" id="gen-water" value="150" min="0"/></div>
-      <div class="form-group"><label class="form-label">Electricity (₱)</label><input class="form-input" type="number" id="gen-elec" value="150" min="0"/></div>
-    </div>`,
-  confirmText:'Generate Bills',onConfirm:ov=>{
-    const period = ov.querySelector('#gen-period').value;
-    const dueDate = ov.querySelector('#gen-due').value || new Date().toISOString().slice(0,10);
-    const waterBill = parseInt(ov.querySelector('#gen-water').value)||150;
-    const elecBill  = parseInt(ov.querySelector('#gen-elec').value)||150;
-    // Generate one invoice per active tenant that doesn't already have one for this period
-    let generated = 0;
-    db.tenants.filter(t=>t.status!=='inactive').forEach(t=>{
-      const exists = db.invoices.find(i=>i.tenantId===t.id && i.period===period);
-      if(!exists) {
-        const room = db.rooms.find(r=>r.id===t.roomId);
-        const rent = room ? room.price : 4500;
-        const water = waterBill, electricity = elecBill;
-        const num = 'INV-' + String(db.invoices.length + 1 + generated).padStart(4,'0');
-        db.invoices.unshift({
-          id:'inv'+Date.now()+generated,
-          number:num, tenantId:t.id, period, amount:rent+water+electricity,
-          dueDate, paidDate:null, status:'pending',
-          breakdown:{rent,water,electricity}
-        });
-        generated++;
-      }
-    });
-    ov.remove();
-    if(generated > 0) {
-      showToast(generated+' bills generated! Tenants notified.', 'success');
-      // Notify each tenant individually — use their auth user id (not tenant db id)
-      db.tenants.filter(t=>t.status!=='inactive').forEach(t=>{
-        const newInv = db.invoices.find(i=>i.tenantId===t.id && i.period===period);
-        if(newInv) {
-          const uid = tenantUserId(t);
-          pushNotif({
-            title: '📄 New Bill Ready',
-            body: `Your bill for ${period} is ₱${newInv.amount.toLocaleString()}. Breakdown: Rent ${fmtCur(newInv.breakdown.rent)} + Water ${fmtCur(newInv.breakdown.water)} + Electricity ${fmtCur(newInv.breakdown.electricity)}. Due: ${fmtDate(dueDate)}. Please pay on time to avoid penalties.`,
-            type: 'invoice', role: 'Tenant', targetUserId: uid, route: '/my-invoices'
-          });
-        }
-      });
-      const totalReceivable = db.invoices.filter(i=>i.period===period && i.status==='pending').reduce((s,i)=>s+i.amount,0);
-      const summaryBody = `${generated} bill${generated>1?'s':''} generated for ${period}. Due: ${fmtDate(dueDate)}. Total receivable: ${fmtCur(totalReceivable)}.`;
-      // Notify Landlord
-      pushNotif({ title: 'Bills Generated', body: summaryBody, type: 'invoice', role: 'Landlord', route: '/billing' });
-      // Notify Admin
-      pushNotif({ title: 'Bills Generated', body: summaryBody, type: 'invoice', role: 'System Admin', route: '/billing' });
-    } else {
-      showToast('All tenants already billed for this period.', 'warning');
-    }
-    drawBilling();
-  }});
+  const day = Math.min(tenant.payDay || 5, 28);
+  return new Date(now.getFullYear(), now.getMonth(), day);
 }
+
+/**
+ * Compute the period label e.g. "March 2026" for a given due date.
+ */
+function periodLabel(date) {
+  return date.toLocaleDateString('en-PH', { month: 'long', year: 'numeric' });
+}
+
+/**
+ * Core auto-billing sweep:
+ *  1. For each active tenant whose payDay is today or has passed this month
+ *     and no invoice exists for this period → generate invoice + notify.
+ *  2. For all unpaid/overdue invoices → send tiered reminders.
+ *  3. Mark past-due pending invoices as overdue.
+ */
+function runAutoBillingEngine() {
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+
+  db.tenants.filter(t => t.status !== 'inactive').forEach(t => {
+    if (!t.payDay) t.payDay = 5; // default if missing
+    const dueDate  = tenantDueDateThisMonth(t);
+    const period   = periodLabel(dueDate);
+    const dueDateStr = dueDate.toISOString().slice(0, 10);
+    const billKey  = `${t.id}:${dueDate.getFullYear()}-${String(dueDate.getMonth()+1).padStart(2,'0')}`;
+
+    // Step 1: Generate invoice if due date has arrived and no invoice exists yet
+    if (dueDate <= today && !sentBillNotifs.has(billKey)) {
+      const alreadyExists = db.invoices.find(i => i.tenantId === t.id && i.period === period);
+      if (!alreadyExists) {
+        const room = db.rooms.find(r => r.id === t.roomId);
+        const rent = room ? room.price : 4500;
+        const water = 150, electricity = 150;
+        const num = 'INV-' + String(db.invoices.length + 1).padStart(4, '0');
+        const newInv = {
+          id: 'inv' + Date.now() + Math.random().toString(36).slice(2,5),
+          number: num, tenantId: t.id, period,
+          amount: rent + water + electricity,
+          dueDate: dueDateStr, paidDate: null, status: 'pending',
+          breakdown: { rent, water, electricity }
+        };
+        db.invoices.unshift(newInv);
+        sentBillNotifs.add(billKey);
+
+        // Notify tenant of new bill
+        const uid = tenantUserId(t);
+        pushNotif({
+          title: '📄 New Bill for ' + period,
+          body: `Your bill for ${period} is ${fmtCur(newInv.amount)}. Breakdown: Rent ${fmtCur(rent)} + Water ${fmtCur(water)} + Electricity ${fmtCur(electricity)}. Due: ${fmtDate(dueDateStr)}.`,
+          type: 'invoice', role: 'Tenant', targetUserId: uid, route: '/my-invoices'
+        });
+        // Notify landlord
+        pushNotif({
+          title: 'Bill Auto-Generated',
+          body: `${t.name}'s bill for ${period} (${fmtCur(newInv.amount)}) was automatically created. Due: ${fmtDate(dueDateStr)}.`,
+          type: 'invoice', role: 'Landlord', route: '/billing'
+        });
+      } else {
+        sentBillNotifs.add(billKey); // mark so we don't recheck
+      }
+    }
+  });
+
+  // Step 2: Auto-mark overdue
+  db.invoices.forEach(inv => {
+    if (inv.status === 'pending') {
+      const due = new Date(inv.dueDate); due.setHours(0,0,0,0);
+      if (due < today) {
+        inv.status = 'overdue';
+        const t = db.tenants.find(t => t.id === inv.tenantId);
+        if (t && t.status !== 'overdue') t.status = 'overdue';
+      }
+    }
+  });
+
+  // Step 3: Send tiered reminder notifications for unpaid invoices
+  db.invoices.forEach(inv => {
+    if (inv.status === 'paid') return;
+    const due = new Date(inv.dueDate); due.setHours(0,0,0,0);
+    const daysLeft = Math.round((due - today) / (1000*60*60*24));
+
+    // Determine tier
+    let tier = null;
+    if (daysLeft < 0)   tier = 'overdue';
+    else if (daysLeft === 0) tier = 'today';
+    else if (daysLeft <= 3)  tier = '3d';
+    else if (daysLeft <= 7)  tier = '7d';
+
+    if (!tier) return;
+    const rKey = `${inv.id}:${tier}`;
+    if (sentReminderKeys.has(rKey)) return;
+    sentReminderKeys.add(rKey);
+
+    const tenant = db.tenants.find(t => t.id === inv.tenantId);
+    if (!tenant) return;
+    const uid = tenantUserId(tenant);
+    const daysAgo = Math.abs(daysLeft);
+
+    let tTitle, tBody, lTitle, lBody, notifType;
+    if (tier === 'overdue') {
+      tTitle = '⚠️ Bill Overdue — Please Pay Now';
+      tBody  = `Your bill for ${inv.period} (${inv.number}) of ${fmtCur(inv.amount)} was due on ${fmtDate(inv.dueDate)} — ${daysAgo} day${daysAgo!==1?'s':''} ago. Please settle immediately.`;
+      lTitle = `🔴 Overdue: ${tenant.name}`;
+      lBody  = `${tenant.name}'s invoice ${inv.number} (${fmtCur(inv.amount)}) for ${inv.period} is ${daysAgo} day${daysAgo!==1?'s':''} overdue.`;
+      notifType = 'danger';
+    } else if (tier === 'today') {
+      tTitle = '📅 Payment Due Today!';
+      tBody  = `Your bill for ${inv.period} (${inv.number}) of ${fmtCur(inv.amount)} is due TODAY. Please pay now to avoid a late mark.`;
+      lTitle = `🟡 Due Today: ${tenant.name}`;
+      lBody  = `${tenant.name}'s invoice ${inv.number} (${fmtCur(inv.amount)}) for ${inv.period} is due TODAY.`;
+      notifType = 'warning';
+    } else if (tier === '3d') {
+      tTitle = `🔔 Payment Due in ${daysLeft} Day${daysLeft!==1?'s':''}`;
+      tBody  = `Reminder: Your bill for ${inv.period} (${inv.number}) of ${fmtCur(inv.amount)} is due on ${fmtDate(inv.dueDate)} — only ${daysLeft} day${daysLeft!==1?'s':''} left.`;
+      lTitle = `Due in ${daysLeft}d: ${tenant.name}`;
+      lBody  = `${tenant.name}'s invoice ${inv.number} (${fmtCur(inv.amount)}) for ${inv.period} is due in ${daysLeft} days.`;
+      notifType = 'invoice';
+    } else { // 7d
+      tTitle = `📋 Upcoming Bill — ${daysLeft} Days`;
+      tBody  = `Your bill for ${inv.period} (${inv.number}) of ${fmtCur(inv.amount)} is due on ${fmtDate(inv.dueDate)} in ${daysLeft} days. Please prepare your payment.`;
+      lTitle = `Upcoming: ${tenant.name}`;
+      lBody  = `${tenant.name}'s invoice ${inv.number} (${fmtCur(inv.amount)}) for ${inv.period} is due in ${daysLeft} days.`;
+      notifType = 'info';
+    }
+
+    pushNotif({ title: tTitle, body: tBody, type: notifType, role: 'Tenant', targetUserId: uid, route: '/my-invoices' });
+    pushNotif({ title: lTitle, body: lBody, type: notifType, role: 'Landlord', route: '/billing' });
+    pushNotif({ title: lTitle, body: lBody, type: notifType, role: 'System Admin', route: '/billing' });
+  });
+
+  renderNotifBadge();
+}
+
+// Start engine: run once on load (after db is ready), then every hour
+setTimeout(() => {
+  runAutoBillingEngine();
+  setInterval(runAutoBillingEngine, 60 * 60 * 1000);
+}, 900);
 
 // ══════════════════════════════════════════════════
 // PAGE: MAINTENANCE  (fully role-aware, all features working)
@@ -2907,7 +3189,7 @@ function drawMaint() {
               <div class="pbar p-${m.priority}"></div>
               <div style="flex:1;min-width:0;">
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:6px;">
-                  <div style="font-weight:600;font-size:13px;color:#fff;line-height:1.3;">${m.title}</div>
+                  <div style="font-weight:600;font-size:13px;color:var(--dark);line-height:1.3;">${m.title}</div>
                   ${badge(m.status)}
                 </div>
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:${m.description?'6px':'0'};">
@@ -2962,9 +3244,8 @@ function drawMaint() {
         m.status = 'resolved';
         m.resolvedAt = new Date().toISOString().split('T')[0];
         showToast(`Ticket resolved! ✓`, 'success');
-    const resolvedTicket = db.maintenance.find(t=>t.id===mid);
-    const resolvedTenant = resolvedTicket ? db.tenants.find(t=>t.id===resolvedTicket.tenantId) : null;
-    if(resolvedTenant) pushNotif({ title: 'Maintenance Resolved', body: `Your request "${resolvedTicket.title}" has been resolved.`, type: 'success', role: 'Tenant', targetUserId: tenantUserId(resolvedTenant), route:'/maintenance' });
+        const resolvedTenant = db.tenants.find(x => x.id === m.tenantId);
+        if(resolvedTenant) pushNotif({ title: 'Maintenance Resolved', body: `Your request "${m.title}" has been resolved.`, type: 'success', role: 'Tenant', targetUserId: tenantUserId(resolvedTenant), route:'/maintenance' });
       } else if(action === 'reopen') {
         m.status = 'open';
         m.resolvedAt = null;
@@ -3019,7 +3300,7 @@ function viewTicketModal(id) {
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border);">
         <div style="width:44px;height:44px;border-radius:10px;background:var(--navy-light);display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid var(--border);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
         <div style="flex:1;">
-          <div style="font-size:15px;font-weight:700;color:#fff;">${m.title}</div>
+          <div style="font-size:15px;font-weight:700;color:var(--dark);">${m.title}</div>
           <div style="margin-top:4px;display:flex;gap:6px;flex-wrap:wrap;">${badge(m.status)} ${badge(m.priority)}</div>
         </div>
       </div>
@@ -3174,7 +3455,7 @@ function newTicketModalTenant() {
       <div style="display:flex;align-items:center;gap:10px;background:rgba(0,229,160,0.06);border:1px solid rgba(0,229,160,0.2);border-radius:8px;padding:10px 14px;margin-bottom:16px;">
         <span style="font-size:20px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;display:inline-block;"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
         <div>
-          <div style="font-weight:600;font-size:13px;color:#fff;">Room ${room.number} — ${room.type}</div>
+          <div style="font-weight:600;font-size:13px;color:var(--dark);">Room ${room.number} — ${room.type}</div>
           <div class="text-xs">Your request will be sent to the landlord for action.</div>
         </div>
       </div>
@@ -3333,7 +3614,7 @@ function pageReports() {
         <div class="card-body">
           ${db.rooms.length===0?`<div class="empty-state" style="padding:30px;"><p>No rooms yet.</p></div>`:[{type:'Standard Single',color:'var(--teal)'},{type:'Deluxe Double',color:'var(--blue)'},{type:'Suite',color:'var(--purple)'}].map(item=>{const cnt=db.rooms.filter(r=>r.type===item.type).length;const pct=db.rooms.length?Math.round(cnt/db.rooms.length*100):0;return`
             <div style="margin-bottom:16px;">
-              <div class="flex-between" style="margin-bottom:5px;"><span style="font-size:13px;font-weight:600;color:#fff;">${item.type}</span><span class="text-sm">${cnt} rooms</span></div>
+              <div class="flex-between" style="margin-bottom:5px;"><span style="font-size:13px;font-weight:600;color:var(--dark);">${item.type}</span><span class="text-sm">${cnt} rooms</span></div>
               <div style="height:6px;background:var(--navy-light);border-radius:4px;overflow:hidden;"><div style="width:${pct}%;height:100%;background:${item.color};border-radius:4px;"></div></div>
               <div class="text-xs" style="margin-top:3px;">${pct}% of total</div>
             </div>`;}).join('')}
@@ -3457,7 +3738,7 @@ function renderSettingsTab() {
     <div class="card" style="margin-bottom:16px;"><div class="card-body">
       <div style="display:flex;align-items:center;gap:16px;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--border);">
         <div class="avatar av-xl" style="background:${bg};">${u.initials}</div>
-        <div><div style="font-size:16px;font-weight:700;color:#fff;">${u.name}</div><div class="text-sm">${u.email}</div><div style="margin-top:6px;"><span class="badge badge-teal">${u.role}</span></div></div>
+        <div><div style="font-size:16px;font-weight:700;color:var(--dark);">${u.name}</div><div class="text-sm">${u.email}</div><div style="margin-top:6px;"><span class="badge badge-teal">${u.role}</span></div></div>
         <button class="btn btn-ghost btn-sm" style="margin-left:auto;">Change Photo</button>
       </div>
       <div class="form-grid">
@@ -3471,7 +3752,7 @@ function renderSettingsTab() {
     <div class="card"><div class="card-header"><div class="card-title">Password & Security</div></div><div class="card-body">
       <div style="display:flex;align-items:center;gap:14px;padding:14px;background:var(--navy-light);border-radius:10px;border:1px solid var(--border);">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        <div><div style="font-size:13px;font-weight:600;color:#fff;">Change password or set a security question</div><div class="text-xs">Manage your login credentials and account recovery options.</div></div>
+        <div><div style="font-size:13px;font-weight:600;color:var(--dark);">Change password or set a security question</div><div class="text-xs">Manage your login credentials and account recovery options.</div></div>
         <button class="btn btn-primary btn-sm" style="margin-left:auto;flex-shrink:0;" id="go-to-security-tab">Go to Security</button>
       </div>
     </div></div>`;
@@ -3551,7 +3832,7 @@ function renderSettingsTab() {
       </div>
       <div class="card-body">
         <div class="text-sm" style="margin-bottom:14px;">Your security question is used to verify your identity during password reset.</div>
-        ${hasQ ? `<div style="padding:10px 14px;background:var(--navy-light);border:1px solid var(--border);border-radius:8px;font-size:13px;color:#fff;margin-bottom:14px;">${regUser.securityQ}</div>` : `<div class="alert-info" style="margin-bottom:14px;">No security question set. Add one below to enable password recovery.</div>`}
+        ${hasQ ? `<div style="padding:10px 14px;background:var(--navy-light);border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--dark);margin-bottom:14px;">${regUser.securityQ}</div>` : `<div class="alert-info" style="margin-bottom:14px;">No security question set. Add one below to enable password recovery.</div>`}
         <div class="form-group" style="margin-bottom:12px;">
           <label class="form-label">${hasQ ? 'Change' : 'Set'} Security Question</label>
           <select class="form-select" id="sq-new">
@@ -3587,7 +3868,7 @@ function bindSettings(body) {
 
   // ── Change Password (Settings > Security tab) ──
   const cpNew = body.querySelector('#cp-new');
-  const cpStrength = body.getElementById ? null : body.querySelector('#cp-strength');
+  const cpStrength = body.querySelector('#cp-strength');
   if(cpNew) {
     // Strength meter
     const strengthWrap = body.querySelector('#cp-strength');
@@ -3650,8 +3931,114 @@ function bindSettings(body) {
 }
 
 // ══════════════════════════════════════════════════
-// REGISTER ROUTES & START
+// REAL-TIME CLOCK
 // ══════════════════════════════════════════════════
+const _DAYS  = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const _MONTHS= ['January','February','March','April','May','June','July','August','September','October','November','December'];
+function updateTopbarClock() {
+  const el = document.getElementById('topbar-clock');
+  const dl = document.getElementById('topbar-date');
+  if(!el) return;
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  el.textContent = `${h}:${m}:${s}`;
+  if(dl) dl.textContent = `${_DAYS[now.getDay()]}, ${_MONTHS[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`;
+}
+setInterval(updateTopbarClock, 1000);
+
+// ══════════════════════════════════════════════════
+// THEME TOGGLE (Light / Dark)
+// ══════════════════════════════════════════════════
+function toggleTheme() {
+  const html = document.documentElement;
+  const isNowDark = html.getAttribute('data-theme') !== 'light';
+  html.setAttribute('data-theme', isNowDark ? 'light' : 'dark');
+  // Update all theme toggle icons/labels on the page
+  [['theme-icon','theme-label'],['auth-theme-icon','auth-theme-label']].forEach(([icoId,lblId])=>{
+    const ico = document.getElementById(icoId);
+    const lbl = document.getElementById(lblId);
+    if(ico) ico.textContent = isNowDark ? '🌙' : '☀️';
+    if(lbl) lbl.textContent = isNowDark ? 'Dark' : 'Light';
+  });
+}
+
+// ══════════════════════════════════════════════════
+// MONTH-TO-MONTH AUTO BILLING
+// ══════════════════════════════════════════════════
+// Run on login and daily — auto-generate monthly invoices for all active m2m tenants
+function runM2MAutoBilling() {
+  const now   = new Date();
+  const yr    = now.getFullYear();
+  const mo    = now.getMonth(); // 0-indexed
+  const moKey = `${yr}-${String(mo+1).padStart(2,'0')}`;
+  const label = `${_MONTHS[mo]} ${yr}`;
+
+  db.tenants.forEach(tenant => {
+    if(tenant.status !== 'active') return;
+    const room = db.rooms.find(r => r.id === tenant.roomId);
+    if(!room) return;
+    // Check if this month's invoice already exists
+    const alreadyBilled = db.invoices.some(inv =>
+      inv.tenantId === tenant.id && inv.m2mKey === moKey
+    );
+    if(alreadyBilled) return;
+    // Generate invoice
+    const dueDate = new Date(yr, mo, 5); // due 5th of each month
+    const inv = {
+      id:       'inv-m2m-' + tenant.id + '-' + moKey,
+      tenantId: tenant.id,
+      roomId:   room.id,
+      amount:   room.price,
+      dueDate:  dueDate.toISOString().slice(0,10),
+      status:   'pending',
+      number:   'M2M-' + String(db.invoices.length + 1).padStart(4,'0'),
+      period:   label,
+      m2m:      true,
+      m2mKey:   moKey,
+      label:    `Monthly Rent — ${label}`,
+      issuedAt: now.toISOString(),
+    };
+    db.invoices.push(inv);
+    // Push notification to landlord and tenant
+    pushNotif({ title:`Invoice Generated — ${label}`, body:`${tenant.name} · ${fmtCur(room.price)} due ${fmtDate(dueDate.toISOString().slice(0,10))}`, type:'invoice', role:'Landlord', route:'/billing' });
+    if(db.currentUser?.tenantId === tenant.id) {
+      pushNotif({ title:`Monthly Rent Due — ${label}`, body:`${fmtCur(room.price)} due by ${fmtDate(dueDate.toISOString().slice(0,10))}. Please settle on time.`, type:'invoice', role:'Tenant', route:'/my-invoices' });
+    }
+  });
+
+  // Auto-mark overdue: any pending m2m invoice past due date
+  db.invoices.forEach(inv => {
+    if(inv.m2m && inv.status === 'pending' && new Date(inv.dueDate) < now) {
+      inv.status = 'overdue';
+    }
+  });
+}
+
+// Auto-send payment reminder notifications for upcoming due invoices
+function runM2MReminders() {
+  const now   = new Date();
+  const today = now.toISOString().slice(0,10);
+  db.invoices.forEach(inv => {
+    if(!inv.m2m || inv.status === 'paid') return;
+    const daysLeft = Math.ceil((new Date(inv.dueDate) - now) / (1000*60*60*24));
+    // Remind 3 days before and on due day
+    if(daysLeft === 3 || daysLeft === 0) {
+      const tenant = db.tenants.find(t => t.id === inv.tenantId);
+      if(!tenant) return;
+      const reminderKey = `reminded-${inv.id}-${daysLeft}`;
+      if(inv[reminderKey]) return; // already sent
+      inv[reminderKey] = true;
+      const msg = daysLeft === 0
+        ? `PAYMENT DUE TODAY — ${tenant.name}: ${fmtCur(inv.amount)}. Please pay immediately.`
+        : `Reminder: ${tenant.name}'s rent of ${fmtCur(inv.amount)} is due in ${daysLeft} days.`;
+      pushNotif({ title: daysLeft === 0 ? '🔔 Payment Due Today' : '📅 Payment Reminder', body: msg, type:'warning', role:'Landlord', route:'/billing' });
+    }
+  });
+}
+
+
 // Auth guard helper
 function authGuard(fn) {
   return () => {
